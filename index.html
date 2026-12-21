@@ -1,112 +1,327 @@
 <!DOCTYPE html>
-<html lang="fr">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio de Redha Aggoun, résumé des projets en énergie, IT, enseignement et réservoir, notamment en intelligence artificielle et gestion d'énergie. Découvrez mes expériences et publications.">
-    <meta name="keywords" content="Redha Aggoun, portfolio, réservoir, IT, AI, intelligence artificielle, énergie, enseignement, stratégie, leadership, Marseille">
-    <meta name="author" content="Redha Aggoun">
-    <title>Redha Aggoun | Portfolio</title>
-    <link rel="stylesheet" href="index.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redha Chawki Aggoun portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Dr. Redha Chawki Aggoun, reservoir engineer, lecturer, founder and novelist, in English, French and Arabic. A visitor reads three sections (engineer, founder, author), a career timeline drawn like a well log, and contact details, and switches language from the header. Also a CV site or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: a career read as a well log. Cool limestone paper, ink text; colour is reserved for the three log tracks
+   (green = engineer, red = founder, blue = author), as on a real log. Literata for titles, Plex Sans for text, Plex Mono for scales. */
+:root{--paper:#f3f5f4;--card:#fff;--ink:#13212a;--muted:#55656e;--line:#cdd6d4;--t0:#1c7a4e;--t1:#c23a2b;--t2:#245a9f;
+--disp:"Literata","Noto Naskh Arabic",Georgia,serif;--body:"IBM Plex Sans","Noto Sans Arabic",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e161b;--card:#152028;--ink:#e6eded;--muted:#9babb1;--line:#27353c;--t0:#53c492;--t1:#ff7f6b;--t2:#82b3ff;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0e161b;--card:#152028;--ink:#e6eded;--muted:#9babb1;--line:#27353c;--t0:#53c492;--t1:#ff7f6b;--t2:#82b3ff;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.6 var(--body)}
+[lang="ar"]{font-family:"Noto Sans Arabic","IBM Plex Sans",system-ui,sans-serif;line-height:1.85}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:600;text-wrap:balance;margin:0}
+[lang="ar"] h1,[lang="ar"] h2,[lang="ar"] h3,[lang="ar"] h4,h3 [lang="ar"]{font-family:"Noto Naskh Arabic","Literata",serif;font-weight:700}
+p{margin:0}a{color:inherit}img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:2px solid var(--t2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.L{display:none}.L[lang="en"]{display:block}
+html[data-l="fr"] .L,html[data-l="ar"] .L{display:none}html[data-l="fr"] .L[lang="fr"],html[data-l="ar"] .L[lang="ar"]{display:block}
+.t0{--t:var(--t0)}.t1{--t:var(--t1)}.t2{--t:var(--t2)}
+main,.top,footer{max-width:68rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip:focus{position:static;width:auto;height:auto;clip-path:none}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;padding-block:1rem;border-bottom:1px solid var(--line)}
+.brand{font:600 1.05rem var(--disp);text-decoration:none;margin-inline-end:auto}
+[lang="ar"] .brand{font-family:"Noto Naskh Arabic",serif;font-size:1.2rem}
+.top nav{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;font-size:.92rem}
+.top nav a{text-decoration:none;color:var(--muted);padding-block:.25rem}.top nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.3em}
+.sw{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.sw button{font:500 .8rem var(--mono);background:none;border:0;color:var(--muted);padding:.35rem .7rem;cursor:pointer;min-width:2.6rem}
+.sw button[lang="ar"]{font-family:"Noto Sans Arabic",sans-serif;font-size:.95rem;line-height:1}
+.sw button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(1.5rem,5vw,4rem);align-items:center;padding-block:clamp(2rem,6vw,4.5rem)}
+.kick{font:500 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[lang="ar"] .kick{font-family:"Noto Sans Arabic",sans-serif;letter-spacing:0;font-size:.95rem}
+h1{font-size:clamp(2.1rem,5.4vw,3.7rem);line-height:1.08;letter-spacing:-.015em;margin-block:.6rem 1.1rem}
+[lang="ar"] h1{line-height:1.35;letter-spacing:0}
+.lead{font-size:1.12rem;max-width:36rem;color:var(--muted)}
+.loghead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:1.8rem 0 0;border:1px solid var(--ink);max-width:36rem}
+.loghead div{padding:.5rem .75rem;border:0 solid var(--line);border-block-end-width:1px;min-width:0}
+.loghead div:nth-child(odd){border-inline-end-width:1px}.loghead div:nth-last-child(-n+2){border-block-end-width:0}
+.loghead dt{font:500 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[lang="ar"] .loghead dt{font-family:"Noto Sans Arabic",sans-serif;letter-spacing:0;font-size:.8rem}
+.loghead dd{margin:0;font-size:.92rem;font-weight:500}
+.portrait{margin:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 3rem;border:1px solid var(--ink);background:var(--card)}
+.portrait img{width:100%;aspect-ratio:1/1.08;object-fit:cover;object-position:50% 20%}
+.curve{width:100%;height:100%;border-inline-start:1px solid var(--ink);background:repeating-linear-gradient(to bottom,transparent 0 19px,var(--line) 19px 20px)}
+.curve path{fill:none;stroke:var(--t1);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:900;animation:draw 2.8s ease-out both}
+@keyframes draw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+
+.eyebrow{font:500 .78rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.9rem}
+[lang="ar"] .eyebrow{font-family:"Noto Sans Arabic",sans-serif;letter-spacing:0;font-size:1rem}
+.door-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ink);background:var(--card)}
+.door{display:flex;flex-direction:column;gap:.6rem;padding:1.3rem 1.3rem 1.2rem;text-decoration:none;border-inline-end:1px solid var(--line);position:relative;transition:background .2s}
+.door:last-child{border-inline-end:0}.door:hover{background:color-mix(in srgb,var(--t) 7%,var(--card))}
+.trk{display:block;width:2.6rem;height:.3rem;background:var(--t)}
+.door h3{font-size:1.3rem}.door p{color:var(--muted);font-size:.95rem}
+.go{margin-top:auto;padding-top:.5rem;font-weight:600;font-size:.9rem;color:var(--t);text-decoration:underline;text-underline-offset:.3em}
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;border:1px solid var(--ink);border-top:0}
+.figs div{padding:.9rem 1rem;border-inline-end:1px solid var(--line);min-width:0}.figs div:last-child{border-inline-end:0}
+.figs dt{font:500 1.7rem/1.1 var(--mono);font-variant-numeric:tabular-nums}.figs dd{margin:.2rem 0 0;font-size:.82rem;color:var(--muted)}
+
+.sec{padding-block:clamp(2.5rem,6vw,4.5rem) 0}
+.sec-h{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1rem}.sec-h .trk{width:4rem}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.15}
+.intro{max-width:44rem;font-size:1.06rem}
+.sec>h3{font:500 .78rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:2.4rem 0 .8rem;padding-top:.8rem;border-top:1px solid var(--ink)}
+[lang="ar"] .sec>h3{font-family:"Noto Sans Arabic",sans-serif;font-weight:600;letter-spacing:0;font-size:1rem}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:.2rem 1.5rem;padding-block:.95rem;border-bottom:1px solid var(--line)}
+.when{font:400 .85rem/1.9 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+[lang="ar"] .when{font-family:"Noto Sans Arabic",sans-serif;font-size:.92rem}
+.rows h4{font-size:1.1rem}.org{font-weight:500;color:var(--t,var(--ink))}.rows p{max-width:40rem}.rows div p:last-child{color:var(--muted)}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.cards.four{grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr))}
+.cards li{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--t,var(--ink));padding:1rem 1.1rem}
+.cards h4{font-size:1.02rem;margin-bottom:.35rem}.cards p{font-size:.93rem;color:var(--muted)}
+.more{margin-top:1rem}.lnk{font-weight:500;text-underline-offset:.3em}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:.92rem;padding:.6rem 1rem}
+.btn:hover{background:var(--t,var(--ink))}
+.tools{font:400 .88rem/1.8 var(--mono);color:var(--muted);max-width:50rem}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.6rem}
+.venture,.series{background:var(--card);border:1px solid var(--ink);padding:1.4rem;display:flex;flex-direction:column;gap:.75rem}
+.tag{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--t,var(--muted))}
+[lang="ar"] .tag{font-family:"Noto Sans Arabic",sans-serif;letter-spacing:0;font-size:.88rem;font-weight:600}
+.venture h3,.series h3{font-size:1.5rem}
+blockquote{margin:0;font:400 italic 1.08rem/1.45 "Literata",Georgia,serif;border-inline-start:3px solid var(--t);padding-inline-start:.8rem}
+.levels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.levels li{background:var(--card);padding:.55rem .7rem;display:flex;flex-direction:column;font-size:.86rem;color:var(--muted)}
+.levels b{font:500 .82rem var(--mono);color:var(--ink)}
+.note{font-size:.9rem;color:var(--muted)}.venture .more{margin-top:auto;padding-top:.4rem}
+.book{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.2rem,4vw,3rem);margin-top:1.6rem;border:1px solid var(--ink);background:var(--card);padding:clamp(1.2rem,3vw,2rem)}
+.titles h3{display:flex;flex-direction:column;gap:.35rem;margin-block:.6rem 1.2rem}
+.L[dir="ltr"] .titles h3 span{text-align:left}.L[dir="rtl"] .titles h3 span{text-align:right}
+.titles h3 span:first-child{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.5}
+.titles h3 span+span{font:400 italic 1.15rem "Literata",Georgia,serif;color:var(--muted)}
+.span{display:flex;align-items:center;gap:.6rem;font:500 .95rem var(--mono)}.span i{flex:1;height:1px;background:var(--ink);position:relative}
+.span i::after{content:"";position:absolute;inset-inline-end:0;top:-3px;width:7px;height:7px;background:var(--t);border-radius:50%}
+.facts{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.7rem}
+.facts li{border-inline-start:3px solid var(--t);padding-inline-start:.8rem}.facts h4{font-size:1rem}.facts p{font-size:.92rem;color:var(--muted)}
+.series{margin-top:1rem}.series h3 span{font-size:1.2rem;color:var(--muted);margin-inline-start:.5rem}
+
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:1.4rem 0 .6rem;font-size:.88rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:.45rem}.legend i{width:1.4rem;height:.25rem;background:var(--t)}
+.log{list-style:none;margin:0;padding:0;border:1px solid var(--ink);background:var(--card)}
+.log li{display:grid;grid-template-columns:3.6rem 4.4rem 5.4rem minmax(0,1fr);align-items:stretch;border-bottom:1px solid var(--line)}
+.log li:last-child{border-bottom:0}
+.log .yr,.log .dp{font:500 .9rem/1.6 var(--mono);font-variant-numeric:tabular-nums;padding:.7rem .7rem;border-inline-end:1px solid var(--line)}
+.log .dp{color:var(--muted);font-weight:400}
+.log .loghdr{background:var(--paper)}
+.log .loghdr .dp{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}
+[lang="ar"] .log .loghdr .dp{font-family:"Noto Sans Arabic",sans-serif;font-size:.8rem;letter-spacing:0}
+.cur{position:relative;border-inline-end:1px solid var(--line);background:linear-gradient(to right,transparent calc(16.66% - .5px),var(--line) 0 calc(16.66% + .5px),transparent 0 calc(50% - .5px),var(--line) 0 calc(50% + .5px),transparent 0 calc(83.33% - .5px),var(--line) 0 calc(83.33% + .5px),transparent 0)}
+.cur i{position:absolute;top:1.05rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--t);transform:translate(-50%,0);left:16.66%}
+.t1 .cur i{left:50%}.t2 .cur i{left:83.33%}
+.log p{padding:.7rem .9rem;font-size:.95rem}.log p b{display:block;font:500 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--t)}
+[lang="ar"] .log p b{font-family:"Noto Sans Arabic",sans-serif;letter-spacing:0;font-size:.82rem;font-weight:600}
+
+.con{list-style:none;margin:1.4rem 0 0;padding:0;border:1px solid var(--ink);background:var(--card);max-width:40rem}
+.con li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1rem;padding:.75rem 1rem;border-bottom:1px solid var(--line)}.con li:last-child{border-bottom:0}
+.con span{font:500 .74rem/2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[lang="ar"] .con span{font-family:"Noto Sans Arabic",sans-serif;letter-spacing:0;font-size:.9rem}
+.con a{font-weight:500;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate;justify-self:start}
+.langs{margin-top:1rem;color:var(--muted);font-size:.93rem}
+footer{margin-top:clamp(3rem,7vw,5rem);padding-block:1.4rem 2.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+
+@media (max-width:860px){.hero{grid-template-columns:1fr}.portrait{max-width:22rem}.door-grid{grid-template-columns:1fr}.door{border-inline-end:0;border-bottom:1px solid var(--line)}.door:last-child{border-bottom:0}
+.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div{border-bottom:1px solid var(--line)}.figs div:last-child{grid-column:1/-1;border-bottom:0}
+.cards,.duo,.book{grid-template-columns:1fr}.rows li{grid-template-columns:1fr}}
+@media (max-width:520px){.log li{grid-template-columns:3.2rem 3.4rem minmax(0,1fr)}.log .dp{display:none}.loghead{grid-template-columns:1fr}.loghead div{border-inline-end-width:0!important;border-block-end-width:1px!important}.loghead div:last-child{border-block-end-width:0!important}.con li{grid-template-columns:1fr;gap:0}}
+</style>
 </head>
-
 <body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="#about">A propos de moi</a></li>
-                <li><a href="#projects">Projets</a></li>
-                <li><a href="#experience">Expérience Professionnelle</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-        <div class="hero-section">
-            <h1>Bienvenue sur le portfolio de Redha Aggoun</h1>
-            <p>Ingénieur en énergie et IT en pleine transition professionnelle vers l'intelligence artificielle et la gestion de réservoirs.</p>
-            <a href="#contact" class="hero-button">Contactez-moi</a>
-        </div>
-    </header>
 
-    <section id="about">
-        <h2>A propos de moi</h2>
-        <div class="about-content">
-            <p>Je m'appelle Redha Aggoun. J'ai plus de 20 ans d'expérience en ingénierie pétrolière, couvrant la modélisation des réservoirs, la surveillance et l'optimisation de la production de pétrole et de gaz. En tant que formateur, j'ai enseigné dans de nombreuses écoles de commerce prestigieuses, notamment IPAG, Brest Business School, EMLV, et IESEG, en France.</p>
-            <img src="images/photo.jpg" alt="Redha Aggoun">
-        </div>
-    </section>
+<div class="L" lang="en" dir="ltr">
+<a class="skip" href="#en-engineer">Skip to content</a>
+<header class="top"><a class="brand" href="#en">Dr. Redha Chawki Aggoun</a><nav aria-label="Path"><a href="#en-engineer">Engineer</a><a href="#en-founder">Founder</a><a href="#en-author">Author</a><a href="#en-path">Path</a><a href="#en-contact">Contact</a></nav><div class="sw" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="true" lang="en">EN</button><button type="button" data-set="fr" aria-pressed="false" lang="fr">FR</button><button type="button" data-set="ar" aria-pressed="false" lang="ar">ع</button></div></header>
+<main>
+<section class="hero" id="en-top">
+ <div class="hero-txt"><p class="kick">Marseille · Bou Saâda</p><h1>Reservoir engineer, founder, novelist.</h1><p class="lead">More than twenty years reading oil and gas fields across Algeria, Oman, Norway, Bahrain and Qatar. A doctorate on digital transformation. A simulator for students and managers. A novel that runs from 1958 to 2058.</p>
+ <dl class="loghead"><div><dt>Well</dt><dd>R. C. Aggoun</dd></div><div><dt>Field</dt><dd>Algeria · Gulf · Norway · France</dd></div><div><dt>Tracks</dt><dd>Engineer · Founder · Author</dd></div><div><dt>Logged</dt><dd>1995 to 2026</dd></div></dl></div>
+ <figure class="portrait"><img src="photo.jpg" width="720" height="720" alt="Portrait of Dr. Redha Chawki Aggoun"><svg class="curve" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 0 C10 30 48 52 34 84 S8 128 26 160 52 196 30 232 6 268 36 300 50 348 22 400"/></svg></figure>
+</section>
+<section class="doors" aria-label="Three tracks, one log"><h2 class="eyebrow">Three tracks, one log</h2><div class="door-grid"><a class="door t0" href="#en-engineer"><span class="trk" aria-hidden="true"></span><h3>Engineer and lecturer</h3><p>Reservoir and production engineering since 1999. Consultant and lecturer with EPPM. Visiting lecturer in five French business schools.</p><span class="go">See the engineering work</span></a><a class="door t1" href="#en-founder"><span class="trk" aria-hidden="true"></span><h3>Founder</h3><p>RWS ReservoirWellSurface, an oil and gas production simulator for students and managers. lovLYBrain, where beautiful minds meet up in libraries.</p><span class="go">See the ventures</span></a><a class="door t2" href="#en-author"><span class="trk" aria-hidden="true"></span><h3>Author</h3><p>La Mémoire Kantique, a novel in seven books and 58 chapters, finalist of PriFEL 2026. A four-volume series on reconciliation.</p><span class="go">See the books</span></a></div><dl class="figs"><div><dt>20+</dt><dd>years in oil and gas</dd></div><div><dt>200+</dt><dd>wells overseen at Dukhan</dd></div><div><dt>50+</dt><dd>dissertations supervised</dd></div><div><dt>58</dt><dd>chapters in the novel</dd></div><div><dt>3</dt><dd>working languages</dd></div></dl></section>
 
-    <section id="projects">
-        <h2>Projets</h2>
-        <div class="project-container">
-            <div class="project-item">
-                <h3>Smart Completions en réservoirs de Carbonate</h3>
-                <p>Exploration des différentes techniques de complétion intelligente dans les réservoirs carbonatés, y compris les applications au Qatar.</p>
-            </div>
-            <div class="project-item">
-                <h3>Transformation Numérique dans le secteur pétrolier</h3>
-                <p>Projet de thèse sur la transformation numérique pour améliorer l'efficacité opérationnelle dans l'industrie pétrolière.</p>
-            </div>
-            <div class="project-item">
-                <h3>Interprétation des Logs de Puits</h3>
-                <p>Développement d'un cours complet sur l'interprétation des logs de puits (ouvert et cased), incluant l'application de l'IA pour la formation de l'industrie pétrolière à Dubaï.</p>
-            </div>
-        </div>
-    </section>
+<section class="sec t0" id="en-engineer"><div class="sec-h"><span class="trk" aria-hidden="true"></span><h2>Engineer and lecturer</h2></div>
+ <p class="intro">Petroleum engineer with more than two decades in reservoir and production engineering: reservoir and well modelling, surveillance, and optimisation of oil and gas production. Technical depth in water flooding, horizontal wells and smart completions in carbonate and sandstone reservoirs. Doctor of Business Administration (IAE Nice, 2020), teaching quantitative methods, research methods and digital HR in English and French.</p>
+ <h3>Experience</h3><ol class="rows"><li><span class="when">2024 to today</span><div><h4>Consultant and lecturer, petroleum engineering</h4><p class="org">EPPM, Tunisia and UAE</p><p>Well-log interpretation for clients. Wrote and taught a 10-day course on cased and open hole logs in Dubai for 20 participants.</p></div></li><li><span class="when">2019 to today</span><div><h4>Visiting lecturer and tutor</h4><p class="org">IPAG, Brest Business School, EMLV, IÉSEG, EM Normandie</p><p>Quantitative methods, research methods and digital HR. More than 50 bachelor’s and master’s dissertations supervised.</p></div></li><li><span class="when">2009 to 2015</span><div><h4>Petroleum engineer, senior staff</h4><p class="org">Qatar Petroleum (now QatarEnergy), Dukhan</p><p>More than 200 wells in the Fahahil sector: surveillance, Prosper well models, PLT interpretation, allocation targets, water injection and voidage monitoring.</p></div></li><li><span class="when">2007 to 2009</span><div><h4>Production optimisation, then deputy commercial manager</h4><p class="org">Roxar (now Emerson), Stavanger and Manama</p><p>Smart-field measurement and monitoring. Took a leading part in setting up the consultancy division.</p></div></li><li><span class="when">2007</span><div><h4>Reservoir engineer</h4><p class="org">TGT Oil and Gas Services, Muscat</p><p>High-precision temperature and production logging for Petroleum Development Oman: casing leaks, fluid contacts, injection efficiency.</p></div></li><li><span class="when">2006 to 2007</span><div><h4>Senior production engineer</h4><p class="org">BHP Billiton–Sonatrach, Ohanet gas-condensate field</p><p>Production optimisation, well tests and start-up procedures with the process plant.</p></div></li><li><span class="when">1999 to 2006</span><div><h4>Reservoir engineer</h4><p class="org">Sonatrach, Hassi R’mel, Algiers and Amassak</p><p>Well-test interpretation, nodal analysis, reservoir characterisation and a first simulation study with a 21-well history match.</p></div></li></ol>
+ <h3>Selected results</h3><ul class="cards"><li><h4>In-Adaoui, Algeria, 2006</h4><p>With the manager and a colleague, recommended a larger choke on a problem well in place of velocity strings. Production rose from 100,000 to 500,000 m³/d of wet gas and from 50 to 200 m³/d of condensate.</p></li><li><h4>Dukhan, Qatar, 2014</h4><p>Focal point for the pilot of a down-hole shut-in tool, leading a team of five. Derived a Dukhan-specific equation for wellbore-storage duration and wrote a step-by-step decision method for engineers.</p></li><li><h4>Hassi R’mel, Algeria, 2004</h4><p>An equation to estimate permeability without core data, with geostatistical modelling of shaly sands. Presented at the World Petroleum Congress Youth Forum in Beijing and published in the Journal of Petroleum Science and Engineering.</p></li></ul>
+ <p class="more"><a class="lnk" href="https://doi.org/10.1016/j.petrol.2005.10.006" target="_blank" rel="noopener">Read the article reference (DOI)</a></p>
+ <h3>Education</h3><ol class="rows"><li><span class="when">2017 to 2020</span><div><h4>Doctorate in Business Administration, with merit</h4><p>IAE Nice, Université Côte d’Azur. Thesis on Al Jazeera’s QAR 500 million Workplace Digital Transformation programme.</p></div></li><li><span class="when">2015 to 2017</span><div><h4>Postgraduate Diploma in Business Administration, with merit</h4><p>University of Leicester, UK</p></div></li><li><span class="when">2001 to 2003</span><div><h4>MSc in Petroleum Engineering</h4><p>University of Oklahoma, USA</p></div></li><li><span class="when">1995 to 2000</span><div><h4>Engineering degree, drilling and production</h4><p>Algerian Petroleum Institute (IAP)</p></div></li><li><span class="when">2024 to 2025</span><div><h4>Computer science programme, data and AI track</h4><p>La Plateforme_, Marseille. 1,110 hours: Python, SQL, Git, web, systems.</p></div></li></ol>
+ <h3>Tools</h3><p class="tools" lang="en" dir="ltr">Prosper, MBAL, GAP, PVTp, OFM, Emeraude, Saphir, Eclipse, Petrel RE · SPSS, NVivo, Power BI · Python, SQL, Git</p>
+</section>
 
-    <section id="experience">
-        <h2>Expérience Professionnelle</h2>
-        <div class="experience-item">
-            <h3>Consultant et Lecturer - EPPM, Tunisie & UAE (2024 - Présent)</h3>
-            <p>Consultant et formateur en ingénierie pétrolière, préparation et présentation de cours spécialisés sur l'interprétation des logs de puits.</p>
-        </div>
-        <div class="experience-item">
-            <h3>Visiting Lecturer et Tuteur - IPAG, Brest Business School, EMLV, IESEG (2019 - Présent)</h3>
-            <p>Enseignement des méthodes quantitatives, ressources humaines digitales et méthodes de recherche aux étudiants MSc et MBA.</p>
-        </div>
-        <div class="experience-item">
-            <h3>Ingénieur Pétrolier - Qatar Petroleum, Doha, Qatar (2009 - 2015)</h3>
-            <p>Responsable de la surveillance de plus de 200 puits, développement des modèles Prosper, et préparation des cibles du Taux d'Allocation Optimal (OAR).</p>
-        </div>
-        <div class="experience-item">
-            <h3>Consultant en Optimisation de Production - Roxar RFM, Norvège (2007 - 2008)</h3>
-            <p>Utilisation d'outils de mesure de flux pour optimiser la production et soutenir les "champs intelligents" en collaboration avec Roxar.</p>
-        </div>
-    </section>
+<section class="sec t1" id="en-founder"><div class="sec-h"><span class="trk" aria-hidden="true"></span><h2>Founder</h2></div>
+ <p class="intro">Two ventures started in 2026, both born from the same habit: making a complicated whole visible at a glance.</p>
+ <div class="duo">
+  <article class="venture"><p class="tag">Oil and gas production simulator</p><h3 lang="en" dir="ltr">RWS ReservoirWellSurface</h3><blockquote lang="en" dir="ltr">“The whole field in one view, from the pore to the profit.”</blockquote><p>A simulator for students and for managers. It sits before and after the heavy technical suites: it initiates students, and lets managers and non-specialists run simple models, weigh investment decisions and follow their experts’ work. Reservoir, wells and surface network in one application, in English, French and Arabic.</p><ul class="levels"><li><b lang="en" dir="ltr">Learn</b><span>100+ lessons with quizzes and exercises</span></li><li><b lang="en" dir="ltr">Practise</b><span>worked examples and field studies</span></li><li><b lang="en" dir="ltr">Build</b><span>your own project</span></li><li><b lang="en" dir="ltr">Decide</b><span>money, economics and a one-page decision brief</span></li></ul><p class="note">Windows application, public release 4.27 (November 2026). Free for students. Real-field case study on open data from Norne, Norway.</p><p class="more"><a class="btn" href="https://redhaaggoun.github.io/rws-site" target="_blank" rel="noopener">Visit the RWS website</a></p></article>
+  <article class="venture"><p class="tag">In-person meetings of minds, in libraries</p><h3 lang="en" dir="ltr">lovLYBrain</h3><blockquote lang="en" dir="ltr">“Where beautiful minds meet up.”</blockquote><p>lovLYBrain connects curious people for short face-to-face exchanges inside libraries. The idea began during the doctorate, with the wish to see a real-time scan of the brain of a library. The prototype offers profiles and interests, matching, a choice of Algiers libraries, 10- or 20-minute sessions and a reward called the White Dinar.</p><p class="more"><a class="btn" href="https://redhaaggoun.github.io/lovlybrain-site" target="_blank" rel="noopener">Visit the lovLYBrain website</a></p></article>
+ </div>
+ <h3>Also built</h3><ul class="cards four"><li><h4>Book Scanner, 2026</h4><p>A prototype that turns a video of a book being leafed through into a clean PDF with a text layer, and tells the user what to film again.</p></li><li><h4>Pentagonal Prayer Watch, 2025</h4><p>A prototype watch face with five sides, one for each daily prayer. It shows the time left before the next prayer and the direction of the Qibla, for a choice of cities.</p></li><li><h4>AYA, 2025</h4><p>A 40-hour course in Python and AI for children and teenagers in North Africa.</p></li><li><h4>ZaytinA</h4><p>A beverage start-up venture, with an Arabic pitch deck prepared for an Algerian ministry.</p></li><li><h4>TREEZORS, 2018</h4><p>A social entrepreneurship project pitched at IAE Nice by a team of six, to increase citizen engagement in Nice. <a class="lnk" href="https://youtu.be/5KDe3en98Fs" target="_blank" rel="noopener">Watch the pitch</a></p></li></ul>
+</section>
 
-    <section id="publications">
-        <h2>Publications</h2>
-        <ul class="publications-list">
-            <li>Gestion des Réservoirs Onshore et Offshore - Challenges et Solutions</li>
-            <li>Surveillance des réservoirs de Carbonate : une approche technologique</li>
-            <li>Analyse de la gestion du changement transformationnel - Présenté à la Twentieth International Conference on Knowledge, Culture, and Change in Organizations (2020)</li>
-            <li>Caractérisation des unités de flux dans les réservoirs de sable argileux - Hassi R'mel, Algérie</li>
-        </ul>
-    </section>
+<section class="sec t2" id="en-author"><div class="sec-h"><span class="trk" aria-hidden="true"></span><h2>Author</h2></div>
+ <p class="intro">Writes Arabic literary fiction under the name رضا شوقي عڤون and publishes independently, handling interiors, covers and metadata himself.</p>
+ <article class="book"><div class="titles"><p class="tag">Novel</p><h3><span lang="ar" dir="rtl">الذاكرة الكوانطية</span><span lang="fr" dir="ltr">La Mémoire Kantique</span><span lang="en" dir="ltr">The Kantic Memory</span></h3><p class="span" dir="ltr"><b>1958</b><i></i><b>2058</b></p></div>
+  <div><p>A literary novel in seven books and 58 chapters, running from 1958 to 2058 between Algeria and Marseille. Written in Arabic, with French, English, German, Italian, Spanish, Turkish and Norwegian editions prepared. The Arabic edition also exists as a trilogy.</p><ul class="facts"><li><h4>Finalist, PriFEL 2026</h4><p>Prix Francophone d’Excellence de la Littérature, historical novel, self-published. Ceremony in Rennes, 30 October 2026.</p></li><li><h4>Readers’ meeting</h4><p>Guest of the 58th Muntada al-Kitab book forum, public library Abdelkader Dellaoui, Bou Saâda, 26 December 2026.</p></li></ul><p class="more"><a class="btn" href="https://www.amazon.com/dp/B0H8KD1CNM" target="_blank" rel="noopener">See the novel on Amazon</a></p></div></article>
+ <article class="series"><p class="tag">Series, in preparation</p><h3>From Quarrel to Concord <span lang="ar" dir="rtl">من الخصام إلى الوئام</span></h3><p>Four volumes and a pocket guide on reconciling people in conflict, written for beginner reconcilers. Built on the author’s SULH method: Safety and Scoping, Understand, Link interests, Hold and Honour. First drafted in 2017. Arabic, French and English editions in preparation.</p></article>
+ <h3>Other writing</h3><ul class="cards"><li><h4>#Hack_El_BAC, 2023</h4><p>A success methodology for the baccalaureate, compiled with a team.</p></li><li><h4>من الواحد إلى الأربعين</h4><p>An ebook published on Amazon.</p></li><li><h4>قرارٌ في يدي</h4><p>A short illustrated book for 12 to 15 year olds on saying no to drugs. In progress.</p></li></ul>
+</section>
 
-    <section id="contact">
-        <h2>Contact</h2>
-        <form action="#" method="post" class="contact-form">
-            <label for="name">Nom:</label>
-            <input type="text" id="name" name="name" required>
+<section class="sec" id="en-path"><div class="sec-h"><h2>Path</h2></div>
+ <p class="intro">Read like a well log: today at the surface, earlier years deeper down. Depth is counted in years before 2026.</p>
+ <p class="legend"><span class="t0"><i></i>Engineer</span><span class="t1"><i></i>Founder</span><span class="t2"><i></i>Author</span></p>
+ <ol class="log"><li class="loghdr" aria-hidden="true"><span class="yr">&nbsp;</span><span class="dp">depth</span><span class="cur"></span><p></p></li><li class="t1"><span class="yr">2026</span><span class="dp">00</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Founder</b> RWS ReservoirWellSurface released. lovLYBrain founded.</p></li><li class="t2"><span class="yr">2026</span><span class="dp">00</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Author</b> La Mémoire Kantique named finalist of PriFEL 2026.</p></li><li class="t0"><span class="yr">2024</span><span class="dp">02</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Engineer</b> Consultant and lecturer with EPPM. Data and AI studies at La Plateforme_, Marseille.</p></li><li class="t0"><span class="yr">2020</span><span class="dp">06</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Engineer</b> Doctorate in Business Administration, IAE Nice.</p></li><li class="t0"><span class="yr">2019</span><span class="dp">07</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Engineer</b> First classes as visiting lecturer in French business schools.</p></li><li class="t1"><span class="yr">2018</span><span class="dp">08</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Founder</b> TREEZORS pitched at IAE Nice.</p></li><li class="t2"><span class="yr">2017</span><span class="dp">09</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Author</b> First draft of the reconciliation guide.</p></li><li class="t0"><span class="yr">2015</span><span class="dp">11</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Engineer</b> Leaves Qatar Petroleum after six years at Dukhan. Postgraduate studies, University of Leicester.</p></li><li class="t0"><span class="yr">2009</span><span class="dp">17</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Engineer</b> Joins Qatar Petroleum.</p></li><li class="t0"><span class="yr">2007</span><span class="dp">19</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Engineer</b> TGT in Muscat, then Roxar in Stavanger and Manama.</p></li><li class="t0"><span class="yr">2004</span><span class="dp">22</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Engineer</b> World Petroleum Congress Youth Forum, Beijing.</p></li><li class="t0"><span class="yr">2003</span><span class="dp">23</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Engineer</b> MSc, University of Oklahoma. Reservoir engineer at Hassi R’mel.</p></li><li class="t0"><span class="yr">1995</span><span class="dp">31</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Engineer</b> Enters the Algerian Petroleum Institute.</p></li></ol>
+ <h3>Community</h3><ul class="cards"><li><h4>Centre Aissa Bisker, Bou Saâda</h4><p>Led the strategy session of 17 November 2026 for this children’s culture centre and wrote its 2027 to 2031 plan in Arabic and French.</p></li><li><h4>Creative-writing workshops</h4><p>With students in Bou Saâda: an illustrated children’s book, a 16-station tourism map and a workshop presentation.</p></li><li><h4>#Hack_El_BAC, 2023</h4><p>Founder, organiser and speaker of a day on baccalaureate methodology for secondary-school students.</p></li><li><h4>Ma thèse en 180 secondes, 2019</h4><p>Three-minute thesis talk for IAE Nice.</p></li><li><h4>INJAZ Qatar, 2014</h4><p>Volunteer instructor. The students he coached created Heelz and won the award for most innovative company.</p></li><li><h4>Algerians in Qatar, 2011 to 2015</h4><p>Co-founder and board member.</p></li></ul>
+ <p class="more"><a class="lnk" href="https://www.youtube.com/watch?v=y3gbgbneUiU" target="_blank" rel="noopener">Watch the talk</a></p>
+</section>
 
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
+<section class="sec contact" id="en-contact"><div class="sec-h"><h2>Contact</h2></div>
+ <p class="intro">For consulting, teaching, partnerships around RWS and lovLYBrain, or the books.</p>
+ <ul class="con"><li><span>E-mail</span><a class="lnk" href="mailto:aggoun.r.c@gmail.com">aggoun.r.c@gmail.com</a></li><li><span>WhatsApp</span><a class="lnk" href="https://wa.me/33766884953" target="_blank" rel="noopener">+33 7 66 88 49 53</a></li><li><span>LinkedIn</span><a class="lnk" href="https://www.linkedin.com/in/dr-redha-chawki-aggoun-b6372a3" target="_blank" rel="noopener">dr-redha-chawki-aggoun</a></li><li><span>GitHub</span><a class="lnk" href="https://github.com/RedhaAGGOUN" target="_blank" rel="noopener">RedhaAGGOUN</a></li></ul>
+ <p class="langs">Arabic (native) · French (fluent) · English (fluent)</p>
+</section>
+</main>
+<footer><p>Dr. Redha Chawki Aggoun · Based in Marseille, France, and Bou Saâda, Algeria.</p></footer>
+</div>
+<div class="L" lang="fr" dir="ltr">
+<a class="skip" href="#fr-engineer">Aller au contenu</a>
+<header class="top"><a class="brand" href="#fr">Dr Redha Chawki Aggoun</a><nav aria-label="Parcours"><a href="#fr-engineer">Ingénieur</a><a href="#fr-founder">Fondateur</a><a href="#fr-author">Auteur</a><a href="#fr-path">Parcours</a><a href="#fr-contact">Contact</a></nav><div class="sw" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="false" lang="en">EN</button><button type="button" data-set="fr" aria-pressed="true" lang="fr">FR</button><button type="button" data-set="ar" aria-pressed="false" lang="ar">ع</button></div></header>
+<main>
+<section class="hero" id="fr-top">
+ <div class="hero-txt"><p class="kick">Marseille · Bou Saâda</p><h1>Ingénieur réservoir, fondateur, romancier.</h1><p class="lead">Plus de vingt ans à lire des gisements de pétrole et de gaz en Algérie, à Oman, en Norvège, à Bahreïn et au Qatar. Un doctorat sur la transformation digitale. Un simulateur pour les étudiants et les managers. Un roman qui va de 1958 à 2058.</p>
+ <dl class="loghead"><div><dt>Puits</dt><dd>R. C. Aggoun</dd></div><div><dt>Champ</dt><dd>Algérie · Golfe · Norvège · France</dd></div><div><dt>Pistes</dt><dd>Ingénieur · Fondateur · Auteur</dd></div><div><dt>Enregistré</dt><dd>1995 à 2026</dd></div></dl></div>
+ <figure class="portrait"><img src="photo.jpg" width="720" height="720" alt="Portrait du Dr Redha Chawki Aggoun"><svg class="curve" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 0 C10 30 48 52 34 84 S8 128 26 160 52 196 30 232 6 268 36 300 50 348 22 400"/></svg></figure>
+</section>
+<section class="doors" aria-label="Trois pistes, un seul log"><h2 class="eyebrow">Trois pistes, un seul log</h2><div class="door-grid"><a class="door t0" href="#fr-engineer"><span class="trk" aria-hidden="true"></span><h3>Ingénieur et enseignant</h3><p>Ingénierie réservoir et production depuis 1999. Consultant et formateur chez EPPM. Enseignant vacataire dans cinq écoles de commerce françaises.</p><span class="go">Voir le travail d’ingénieur</span></a><a class="door t1" href="#fr-founder"><span class="trk" aria-hidden="true"></span><h3>Fondateur</h3><p>RWS ReservoirWellSurface, un simulateur de production pétrolière et gazière pour les étudiants et les managers. lovLYBrain, là où les beaux esprits se rencontrent, en bibliothèque.</p><span class="go">Voir les projets</span></a><a class="door t2" href="#fr-author"><span class="trk" aria-hidden="true"></span><h3>Auteur</h3><p>La Mémoire Kantique, roman en sept livres et 58 chapitres, finaliste du PriFEL 2026. Une série en quatre volumes sur la réconciliation.</p><span class="go">Voir les livres</span></a></div><dl class="figs"><div><dt>20+</dt><dd>ans dans le pétrole et le gaz</dd></div><div><dt>200+</dt><dd>puits suivis à Dukhan</dd></div><div><dt>50+</dt><dd>mémoires encadrés</dd></div><div><dt>58</dt><dd>chapitres dans le roman</dd></div><div><dt>3</dt><dd>langues de travail</dd></div></dl></section>
 
-            <label for="message">Message:</label>
-            <textarea id="message" name="message" required></textarea>
+<section class="sec t0" id="fr-engineer"><div class="sec-h"><span class="trk" aria-hidden="true"></span><h2>Ingénieur et enseignant</h2></div>
+ <p class="intro">Ingénieur pétrolier, plus de vingt ans d’expérience en ingénierie de réservoir et de production : modélisation des réservoirs et des puits, surveillance et optimisation de la production de pétrole et de gaz. Expertise en injection d’eau, puits horizontaux et complétions intelligentes dans les réservoirs carbonatés et gréseux. Docteur en administration des affaires (IAE Nice, 2020), il enseigne les méthodes quantitatives, les méthodes de recherche et les RH digitales, en anglais et en français.</p>
+ <h3>Expérience</h3><ol class="rows"><li><span class="when">2024 à aujourd’hui</span><div><h4>Consultant et formateur en ingénierie pétrolière</h4><p class="org">EPPM, Tunisie et Émirats arabes unis</p><p>Interprétation de diagraphies pour des clients. A conçu et animé à Dubaï une formation de 10 jours sur les diagraphies en trou ouvert et tubé, pour 20 participants.</p></div></li><li><span class="when">2019 à aujourd’hui</span><div><h4>Enseignant vacataire et tuteur</h4><p class="org">IPAG, Brest Business School, EMLV, IÉSEG, EM Normandie</p><p>Méthodes quantitatives, méthodes de recherche et RH digitales. Plus de 50 mémoires de licence et de master encadrés.</p></div></li><li><span class="when">2009 à 2015</span><div><h4>Ingénieur pétrolier, senior staff</h4><p class="org">Qatar Petroleum (aujourd’hui QatarEnergy), Dukhan</p><p>Plus de 200 puits dans le secteur de Fahahil : surveillance, modèles de puits Prosper, interprétation de PLT, objectifs d’allocation, suivi de l’injection d’eau et du remplacement de vide.</p></div></li><li><span class="when">2007 à 2009</span><div><h4>Optimisation de la production, puis directeur commercial adjoint</h4><p class="org">Roxar (aujourd’hui Emerson), Stavanger et Manama</p><p>Mesure et surveillance pour les champs intelligents. A joué un rôle moteur dans la création de la division conseil.</p></div></li><li><span class="when">2007</span><div><h4>Ingénieur réservoir</h4><p class="org">TGT Oil and Gas Services, Mascate</p><p>Diagraphies de température haute précision et de production pour Petroleum Development Oman : fuites de tubage, contacts de fluides, efficacité d’injection.</p></div></li><li><span class="when">2006 à 2007</span><div><h4>Ingénieur de production senior</h4><p class="org">BHP Billiton–Sonatrach, champ de gaz à condensat d’Ohanet</p><p>Optimisation de la production, essais de puits et procédures de démarrage avec l’usine de traitement.</p></div></li><li><span class="when">1999 à 2006</span><div><h4>Ingénieur réservoir</h4><p class="org">Sonatrach, Hassi R’mel, Alger et Amassak</p><p>Interprétation d’essais de puits, analyse nodale, caractérisation de réservoir et première étude de simulation avec calage d’historique sur 21 puits.</p></div></li></ol>
+ <h3>Quelques résultats</h3><ul class="cards"><li><h4>In-Adaoui, Algérie, 2006</h4><p>Avec son responsable et un collègue, a recommandé une duse plus large sur un puits à problème, plutôt que des velocity strings. La production est passée de 100 000 à 500 000 m³/j de gaz humide et de 50 à 200 m³/j de condensat.</p></li><li><h4>Dukhan, Qatar, 2014</h4><p>Point focal du pilote d’un outil de fermeture en fond de puits, à la tête d’une équipe de cinq. A établi une équation propre à Dukhan pour la durée de l’effet de capacité de puits et rédigé une méthode de décision pas à pas pour les ingénieurs.</p></li><li><h4>Hassi R’mel, Algérie, 2004</h4><p>Une équation pour estimer la perméabilité sans carottes, avec modélisation géostatistique de sables argileux. Présentée au Forum des jeunes du Congrès mondial du pétrole à Pékin et publiée dans le Journal of Petroleum Science and Engineering.</p></li></ul>
+ <p class="more"><a class="lnk" href="https://doi.org/10.1016/j.petrol.2005.10.006" target="_blank" rel="noopener">Voir la référence de l’article (DOI)</a></p>
+ <h3>Formation</h3><ol class="rows"><li><span class="when">2017 à 2020</span><div><h4>Doctorate in Business Administration, avec mention</h4><p>IAE Nice, Université Côte d’Azur. Thèse sur le programme de transformation digitale du lieu de travail d’Al Jazeera (500 millions de QAR).</p></div></li><li><span class="when">2015 à 2017</span><div><h4>Postgraduate Diploma in Business Administration, avec mention</h4><p>Université de Leicester, Royaume-Uni</p></div></li><li><span class="when">2001 à 2003</span><div><h4>MSc en ingénierie pétrolière</h4><p>Université d’Oklahoma, États-Unis</p></div></li><li><span class="when">1995 à 2000</span><div><h4>Diplôme d’ingénieur, forage et production</h4><p>Institut Algérien du Pétrole (IAP)</p></div></li><li><span class="when">2024 à 2025</span><div><h4>Formation en informatique, parcours data et IA</h4><p>La Plateforme_, Marseille. 1 110 heures : Python, SQL, Git, web, systèmes.</p></div></li></ol>
+ <h3>Outils</h3><p class="tools" lang="en" dir="ltr">Prosper, MBAL, GAP, PVTp, OFM, Emeraude, Saphir, Eclipse, Petrel RE · SPSS, NVivo, Power BI · Python, SQL, Git</p>
+</section>
 
-            <button type="submit">Envoyer</button>
-        </form>
-    </section>
+<section class="sec t1" id="fr-founder"><div class="sec-h"><span class="trk" aria-hidden="true"></span><h2>Fondateur</h2></div>
+ <p class="intro">Deux projets lancés en 2026, nés du même réflexe : rendre visible d’un seul regard un ensemble compliqué.</p>
+ <div class="duo">
+  <article class="venture"><p class="tag">Simulateur de production pétrolière et gazière</p><h3 lang="en" dir="ltr">RWS ReservoirWellSurface</h3><blockquote lang="en" dir="ltr">« The whole field in one view, from the pore to the profit. »</blockquote><p>Un simulateur pour les étudiants et pour les managers. Il se place avant et après les grandes suites techniques : il initie les étudiants et permet aux managers et aux non-spécialistes de faire tourner des modèles simples, de peser leurs décisions d’investissement et de suivre le travail de leurs experts. Réservoir, puits et réseau de surface dans une seule application, en anglais, en français et en arabe.</p><ul class="levels"><li><b lang="en" dir="ltr">Learn</b><span>plus de 100 leçons avec quiz et exercices</span></li><li><b lang="en" dir="ltr">Practise</b><span>exemples résolus et études de champ</span></li><li><b lang="en" dir="ltr">Build</b><span>votre propre projet</span></li><li><b lang="en" dir="ltr">Decide</b><span>argent, économie et une note de décision d’une page</span></li></ul><p class="note">Application Windows, version publique 4.27 (novembre 2026). Gratuit pour les étudiants. Étude de cas réelle sur les données ouvertes du champ de Norne, en Norvège.</p><p class="more"><a class="btn" href="https://redhaaggoun.github.io/rws-site" target="_blank" rel="noopener">Visiter le site de RWS</a></p></article>
+  <article class="venture"><p class="tag">Des rencontres d’esprits, en personne, en bibliothèque</p><h3 lang="en" dir="ltr">lovLYBrain</h3><blockquote lang="en" dir="ltr">« Where beautiful minds meet up. »</blockquote><p>lovLYBrain met en relation des personnes curieuses pour de courts échanges en face à face, à l’intérieur des bibliothèques. L’idée est née pendant le doctorat, de l’envie de voir en temps réel un scanner du cerveau d’une bibliothèque. Le prototype propose profils et centres d’intérêt, mise en relation, choix d’une bibliothèque d’Alger, séances de 10 ou 20 minutes et une récompense appelée le Dinar Blanc.</p><p class="more"><a class="btn" href="https://redhaaggoun.github.io/lovlybrain-site" target="_blank" rel="noopener">Visiter le site de lovLYBrain</a></p></article>
+ </div>
+ <h3>Autres réalisations</h3><ul class="cards four"><li><h4>Book Scanner, 2026</h4><p>Un prototype qui transforme la vidéo d’un livre que l’on feuillette en un PDF propre avec couche de texte, et indique à l’utilisateur ce qu’il faut filmer de nouveau.</p></li><li><h4>Montre de prière pentagonale, 2025</h4><p>Un prototype de cadran à cinq côtés, un pour chaque prière quotidienne. Il affiche le temps restant avant la prochaine prière et la direction de la Qibla, pour un choix de villes.</p></li><li><h4>AYA, 2025</h4><p>Un cours de 40 heures de Python et d’IA pour les enfants et les adolescents d’Afrique du Nord.</p></li><li><h4>ZaytinA</h4><p>Un projet de start-up de boissons, avec un dossier de présentation en arabe préparé pour un ministère algérien.</p></li><li><h4>TREEZORS, 2018</h4><p>Un projet d’entrepreneuriat social présenté à l’IAE Nice par une équipe de six, pour renforcer l’engagement citoyen à Nice. <a class="lnk" href="https://youtu.be/5KDe3en98Fs" target="_blank" rel="noopener">Voir le pitch</a></p></li></ul>
+</section>
 
-    <footer>
-        <p>&copy; 2024 Redha Aggoun. Tous droits réservés.</p>
-    </footer>
+<section class="sec t2" id="fr-author"><div class="sec-h"><span class="trk" aria-hidden="true"></span><h2>Auteur</h2></div>
+ <p class="intro">Écrit de la fiction littéraire en arabe sous le nom رضا شوقي عڤون et publie en indépendant : il réalise lui-même les intérieurs, les couvertures et les métadonnées.</p>
+ <article class="book"><div class="titles"><p class="tag">Roman</p><h3><span lang="ar" dir="rtl">الذاكرة الكوانطية</span><span lang="fr" dir="ltr">La Mémoire Kantique</span><span lang="en" dir="ltr">The Kantic Memory</span></h3><p class="span" dir="ltr"><b>1958</b><i></i><b>2058</b></p></div>
+  <div><p>Un roman littéraire en sept livres et 58 chapitres, de 1958 à 2058, entre l’Algérie et Marseille. Écrit en arabe ; éditions française, anglaise, allemande, italienne, espagnole, turque et norvégienne préparées. L’édition arabe existe aussi en trilogie.</p><ul class="facts"><li><h4>Finaliste, PriFEL 2026</h4><p>Prix Francophone d’Excellence de la Littérature, roman historique, autoédition. Cérémonie à Rennes, le 30 octobre 2026.</p></li><li><h4>Rencontre avec les lecteurs</h4><p>Invité de la 58ᵉ édition du forum du livre Muntada al-Kitab, bibliothèque publique Abdelkader Dellaoui, Bou Saâda, le 26 décembre 2026.</p></li></ul><p class="more"><a class="btn" href="https://www.amazon.com/dp/B0H8KD1CNM" target="_blank" rel="noopener">Voir le roman sur Amazon</a></p></div></article>
+ <article class="series"><p class="tag">Série, en préparation</p><h3>De la querelle à la concorde <span lang="ar" dir="rtl">من الخصام إلى الوئام</span></h3><p>Quatre volumes et un guide de poche pour réconcilier des personnes en conflit, écrits pour les conciliateurs débutants. Ils reposent sur la méthode SULH de l’auteur : Safety and Scoping, Understand, Link interests, Hold and Honour. Première ébauche en 2017. Éditions arabe, française et anglaise en préparation.</p></article>
+ <h3>Autres écrits</h3><ul class="cards"><li><h4>#Hack_El_BAC, 2023</h4><p>Une méthode de réussite au baccalauréat, rédigée en équipe.</p></li><li><h4>من الواحد إلى الأربعين</h4><p>Un livre numérique publié sur Amazon.</p></li><li><h4>قرارٌ في يدي</h4><p>Un court livre illustré pour les 12 à 15 ans, pour dire non à la drogue. En cours.</p></li></ul>
+</section>
+
+<section class="sec" id="fr-path"><div class="sec-h"><h2>Parcours</h2></div>
+ <p class="intro">À lire comme une diagraphie : aujourd’hui en surface, les années passées plus bas. La profondeur se compte en années avant 2026.</p>
+ <p class="legend"><span class="t0"><i></i>Ingénieur</span><span class="t1"><i></i>Fondateur</span><span class="t2"><i></i>Auteur</span></p>
+ <ol class="log"><li class="loghdr" aria-hidden="true"><span class="yr">&nbsp;</span><span class="dp">profondeur</span><span class="cur"></span><p></p></li><li class="t1"><span class="yr">2026</span><span class="dp">00</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Fondateur</b> Sortie de RWS ReservoirWellSurface. Création de lovLYBrain.</p></li><li class="t2"><span class="yr">2026</span><span class="dp">00</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Auteur</b> La Mémoire Kantique finaliste du PriFEL 2026.</p></li><li class="t0"><span class="yr">2024</span><span class="dp">02</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Ingénieur</b> Consultant et formateur chez EPPM. Études en data et IA à La Plateforme_, Marseille.</p></li><li class="t0"><span class="yr">2020</span><span class="dp">06</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Ingénieur</b> Doctorate in Business Administration, IAE Nice.</p></li><li class="t0"><span class="yr">2019</span><span class="dp">07</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Ingénieur</b> Premiers cours comme enseignant vacataire en écoles de commerce.</p></li><li class="t1"><span class="yr">2018</span><span class="dp">08</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Fondateur</b> Pitch de TREEZORS à l’IAE Nice.</p></li><li class="t2"><span class="yr">2017</span><span class="dp">09</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Auteur</b> Première ébauche du guide de réconciliation.</p></li><li class="t0"><span class="yr">2015</span><span class="dp">11</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Ingénieur</b> Quitte Qatar Petroleum après six ans à Dukhan. Études à l’Université de Leicester.</p></li><li class="t0"><span class="yr">2009</span><span class="dp">17</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Ingénieur</b> Entre chez Qatar Petroleum.</p></li><li class="t0"><span class="yr">2007</span><span class="dp">19</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Ingénieur</b> TGT à Mascate, puis Roxar à Stavanger et Manama.</p></li><li class="t0"><span class="yr">2004</span><span class="dp">22</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Ingénieur</b> Forum des jeunes du Congrès mondial du pétrole, Pékin.</p></li><li class="t0"><span class="yr">2003</span><span class="dp">23</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Ingénieur</b> MSc, Université d’Oklahoma. Ingénieur réservoir à Hassi R’mel.</p></li><li class="t0"><span class="yr">1995</span><span class="dp">31</span><span class="cur" aria-hidden="true"><i></i></span><p><b>Ingénieur</b> Entre à l’Institut Algérien du Pétrole.</p></li></ol>
+ <h3>Engagement</h3><ul class="cards"><li><h4>Centre Aissa Bisker, Bou Saâda</h4><p>A animé la séance de stratégie du 17 novembre 2026 pour ce centre culturel de l’enfant et rédigé son plan 2027-2031 en arabe et en français.</p></li><li><h4>Ateliers d’écriture créative</h4><p>Avec des élèves de Bou Saâda : un livre illustré pour enfants, une carte touristique en 16 étapes et une présentation d’atelier.</p></li><li><h4>#Hack_El_BAC, 2023</h4><p>Fondateur, organisateur et intervenant d’une journée de méthodologie du baccalauréat pour les lycéens.</p></li><li><h4>Ma thèse en 180 secondes, 2019</h4><p>Présentation de la thèse en trois minutes pour l’IAE Nice.</p></li><li><h4>INJAZ Qatar, 2014</h4><p>Formateur bénévole. Les étudiants qu’il a accompagnés ont créé Heelz et remporté le prix de l’entreprise la plus innovante.</p></li><li><h4>Algerians in Qatar, 2011 à 2015</h4><p>Cofondateur et membre du bureau.</p></li></ul>
+ <p class="more"><a class="lnk" href="https://www.youtube.com/watch?v=y3gbgbneUiU" target="_blank" rel="noopener">Voir la présentation</a></p>
+</section>
+
+<section class="sec contact" id="fr-contact"><div class="sec-h"><h2>Contact</h2></div>
+ <p class="intro">Pour du conseil, de l’enseignement, un partenariat autour de RWS ou de lovLYBrain, ou les livres.</p>
+ <ul class="con"><li><span>E-mail</span><a class="lnk" href="mailto:aggoun.r.c@gmail.com">aggoun.r.c@gmail.com</a></li><li><span>WhatsApp</span><a class="lnk" href="https://wa.me/33766884953" target="_blank" rel="noopener">+33 7 66 88 49 53</a></li><li><span>LinkedIn</span><a class="lnk" href="https://www.linkedin.com/in/dr-redha-chawki-aggoun-b6372a3" target="_blank" rel="noopener">dr-redha-chawki-aggoun</a></li><li><span>GitHub</span><a class="lnk" href="https://github.com/RedhaAGGOUN" target="_blank" rel="noopener">RedhaAGGOUN</a></li></ul>
+ <p class="langs">Arabe (langue maternelle) · Français (courant) · Anglais (courant)</p>
+</section>
+</main>
+<footer><p>Dr Redha Chawki Aggoun · Installé à Marseille, en France, et à Bou Saâda, en Algérie.</p></footer>
+</div>
+<div class="L" lang="ar" dir="rtl">
+<a class="skip" href="#ar-engineer">انتقل إلى المحتوى</a>
+<header class="top"><a class="brand" href="#ar">د. رضا شوقي عڤون</a><nav aria-label="المسار"><a href="#ar-engineer">المهندس</a><a href="#ar-founder">المؤسِّس</a><a href="#ar-author">الكاتب</a><a href="#ar-path">المسار</a><a href="#ar-contact">تواصل</a></nav><div class="sw" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="false" lang="en">EN</button><button type="button" data-set="fr" aria-pressed="false" lang="fr">FR</button><button type="button" data-set="ar" aria-pressed="true" lang="ar">ع</button></div></header>
+<main>
+<section class="hero" id="ar-top">
+ <div class="hero-txt"><p class="kick">مرسيليا · بوسعادة</p><h1>مهندس مكامن، مؤسِّس، وروائي.</h1><p class="lead">أكثر من عشرين سنة في قراءة حقول النفط والغاز في الجزائر وعُمان والنرويج والبحرين وقطر. دكتوراه في التحوّل الرقمي. محاكٍ للطلبة والمسيّرين. ورواية تمتدّ من 1958 إلى 2058.</p>
+ <dl class="loghead"><div><dt>البئر</dt><dd>ر. ش. عڤون</dd></div><div><dt>الحقل</dt><dd>الجزائر · الخليج · النرويج · فرنسا</dd></div><div><dt>المسارات</dt><dd>المهندس · المؤسِّس · الكاتب</dd></div><div><dt>فترة التسجيل</dt><dd>من 1995 إلى 2026</dd></div></dl></div>
+ <figure class="portrait"><img src="photo.jpg" width="720" height="720" alt="صورة الدكتور رضا شوقي عڤون"><svg class="curve" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 0 C10 30 48 52 34 84 S8 128 26 160 52 196 30 232 6 268 36 300 50 348 22 400"/></svg></figure>
+</section>
+<section class="doors" aria-label="ثلاثة مسارات في سجلّ واحد"><h2 class="eyebrow">ثلاثة مسارات في سجلّ واحد</h2><div class="door-grid"><a class="door t0" href="#ar-engineer"><span class="trk" aria-hidden="true"></span><h3>المهندس والمحاضر</h3><p>هندسة المكامن والإنتاج منذ 1999. مستشار ومحاضر لدى EPPM. أستاذ زائر في خمس مدارس أعمال فرنسية.</p><span class="go">اطّلع على العمل الهندسي</span></a><a class="door t1" href="#ar-founder"><span class="trk" aria-hidden="true"></span><h3>المؤسِّس</h3><p>RWS ReservoirWellSurface، محاكٍ لإنتاج النفط والغاز موجَّه للطلبة والمسيّرين. و lovLYBrain، حيث تلتقي العقول الجميلة في المكتبات.</p><span class="go">اطّلع على المشاريع</span></a><a class="door t2" href="#ar-author"><span class="trk" aria-hidden="true"></span><h3>الكاتب</h3><p>«الذاكرة الكوانطية»، رواية في سبعة أبواب و58 فصلاً، وصلت إلى نهائيات جائزة PriFEL 2026. وسلسلة من أربعة أجزاء في إصلاح ذات البين.</p><span class="go">اطّلع على الكتب</span></a></div><dl class="figs"><div><dt>+20</dt><dd>سنة في النفط والغاز</dd></div><div><dt>+200</dt><dd>بئر تحت المتابعة في دخان</dd></div><div><dt>+50</dt><dd>مذكرة تخرّج أشرف عليها</dd></div><div><dt>58</dt><dd>فصلاً في الرواية</dd></div><div><dt>3</dt><dd>لغات عمل</dd></div></dl></section>
+
+<section class="sec t0" id="ar-engineer"><div class="sec-h"><span class="trk" aria-hidden="true"></span><h2>المهندس والمحاضر</h2></div>
+ <p class="intro">مهندس بترول له أكثر من عقدين من الخبرة في هندسة المكامن والإنتاج: نمذجة المكامن والآبار، والمراقبة، وتحسين إنتاج النفط والغاز. خبرة تقنية في الحقن بالماء والآبار الأفقية والإكمالات الذكية في المكامن الكربوناتية والرملية. حاصل على دكتوراه في إدارة الأعمال (IAE نيس، 2020)، ويدرّس الأساليب الكمية ومناهج البحث والموارد البشرية الرقمية بالإنجليزية والفرنسية.</p>
+ <h3>الخبرة المهنية</h3><ol class="rows"><li><span class="when">من 2024 إلى اليوم</span><div><h4>مستشار ومحاضر في هندسة البترول</h4><p class="org">EPPM، تونس والإمارات العربية المتحدة</p><p>تفسير تسجيلات الآبار لفائدة العملاء. أعدّ وقدّم في دبي دورة من عشرة أيام حول تسجيلات الآبار المفتوحة والمبطّنة لعشرين مشاركاً.</p></div></li><li><span class="when">من 2019 إلى اليوم</span><div><h4>أستاذ زائر ومؤطِّر</h4><p class="org">IPAG، Brest Business School، EMLV، IÉSEG، EM Normandie</p><p>الأساليب الكمية، مناهج البحث، والموارد البشرية الرقمية. أشرف على أكثر من 50 مذكرة ليسانس وماستر.</p></div></li><li><span class="when">من 2009 إلى 2015</span><div><h4>مهندس بترول، إطار أول</h4><p class="org">قطر للبترول (قطر للطاقة حالياً)، دخان</p><p>أكثر من 200 بئر في قطاع فحاحيل: المراقبة، نماذج الآبار ببرنامج Prosper، تفسير تسجيلات الإنتاج، أهداف التخصيص، ومتابعة حقن الماء وتعويض الفراغ.</p></div></li><li><span class="when">من 2007 إلى 2009</span><div><h4>تحسين الإنتاج، ثم نائب المدير التجاري</h4><p class="org">Roxar (Emerson حالياً)، ستافنغر والمنامة</p><p>القياس والمراقبة في الحقول الذكية. كان له دور قيادي في إنشاء قسم الاستشارات.</p></div></li><li><span class="when">2007</span><div><h4>مهندس مكامن</h4><p class="org">TGT Oil and Gas Services، مسقط</p><p>تسجيلات الحرارة عالية الدقة وتسجيلات الإنتاج لفائدة شركة تنمية نفط عُمان: تسرّب التبطين، حدود الموائع، وكفاءة الحقن.</p></div></li><li><span class="when">من 2006 إلى 2007</span><div><h4>مهندس إنتاج أول</h4><p class="org">BHP Billiton–سوناطراك، حقل أوهانت للغاز والمكثفات</p><p>تحسين الإنتاج، اختبارات الآبار، وإجراءات بدء التشغيل مع مصنع المعالجة.</p></div></li><li><span class="when">من 1999 إلى 2006</span><div><h4>مهندس مكامن</h4><p class="org">سوناطراك، حاسي الرمل والجزائر العاصمة وأمسّاك</p><p>تفسير اختبارات الآبار، التحليل العقدي، توصيف المكامن، وأول دراسة محاكاة مع مطابقة تاريخ الإنتاج لـ21 بئراً.</p></div></li></ol>
+ <h3>نتائج مختارة</h3><ul class="cards"><li><h4>إن أداوي، الجزائر، 2006</h4><p>أوصى مع مديره وأحد زملائه بتوسيع الخانق في بئر متعثّرة بدل أنابيب السرعة. فارتفع الإنتاج من 100 ألف إلى 500 ألف م³ يومياً من الغاز الرطب، ومن 50 إلى 200 م³ يومياً من المكثفات.</p></li><li><h4>دخان، قطر، 2014</h4><p>نقطة الارتكاز في تجربة أداة الإغلاق في قاع البئر، على رأس فريق من خمسة. استخلص معادلة خاصة بحقل دخان لمدّة تأثير تخزين البئر، وكتب طريقة قرار مفصّلة خطوة بخطوة للمهندسين.</p></li><li><h4>حاسي الرمل، الجزائر، 2004</h4><p>معادلة لتقدير النفاذية دون عيّنات لبّية، مع نمذجة جيوإحصائية للرمال الطينية. عُرضت في منتدى الشباب بالمؤتمر العالمي للبترول في بكين، ونُشرت في مجلة Journal of Petroleum Science and Engineering.</p></li></ul>
+ <p class="more"><a class="lnk" href="https://doi.org/10.1016/j.petrol.2005.10.006" target="_blank" rel="noopener">مرجع المقال (DOI)</a></p>
+ <h3>التكوين</h3><ol class="rows"><li><span class="when">من 2017 إلى 2020</span><div><h4>دكتوراه في إدارة الأعمال (DBA)، بتقدير</h4><p>IAE نيس، جامعة كوت دازور. أطروحة عن برنامج التحوّل الرقمي لبيئة العمل في قناة الجزيرة (500 مليون ريال قطري).</p></div></li><li><span class="when">من 2015 إلى 2017</span><div><h4>دبلوم الدراسات العليا في إدارة الأعمال، بتقدير</h4><p>جامعة ليستر، المملكة المتحدة</p></div></li><li><span class="when">من 2001 إلى 2003</span><div><h4>ماجستير علوم في هندسة البترول</h4><p>جامعة أوكلاهوما، الولايات المتحدة</p></div></li><li><span class="when">من 1995 إلى 2000</span><div><h4>شهادة مهندس دولة، الحفر والإنتاج</h4><p>المعهد الجزائري للبترول (IAP)</p></div></li><li><span class="when">من 2024 إلى 2025</span><div><h4>تكوين في الإعلام الآلي، مسار البيانات والذكاء الاصطناعي</h4><p>La Plateforme_، مرسيليا. 1110 ساعات: بايثون، SQL، Git، الويب، الأنظمة.</p></div></li></ol>
+ <h3>الأدوات</h3><p class="tools" lang="en" dir="ltr">Prosper, MBAL, GAP, PVTp, OFM, Emeraude, Saphir, Eclipse, Petrel RE · SPSS, NVivo, Power BI · Python, SQL, Git</p>
+</section>
+
+<section class="sec t1" id="ar-founder"><div class="sec-h"><span class="trk" aria-hidden="true"></span><h2>المؤسِّس</h2></div>
+ <p class="intro">مشروعان انطلقا سنة 2026، وُلدا من العادة نفسها: جعل الكلّ المعقّد مرئياً بنظرة واحدة.</p>
+ <div class="duo">
+  <article class="venture"><p class="tag">محاكٍ لإنتاج النفط والغاز</p><h3 lang="en" dir="ltr">RWS ReservoirWellSurface</h3><blockquote lang="en" dir="ltr">“The whole field in one view, from the pore to the profit.”</blockquote><p>محاكٍ للطلبة وللمسيّرين. يأتي قبل البرمجيات التقنية الثقيلة وبعدها: يُدخل الطلبة إلى الميدان، ويمكّن المسيّرين وغير المتخصصين من تشغيل نماذج بسيطة، ووزن قرارات الاستثمار، ومتابعة عمل خبرائهم. المكمن والآبار والشبكة السطحية في تطبيق واحد، بالإنجليزية والفرنسية والعربية.</p><ul class="levels"><li><b lang="en" dir="ltr">Learn</b><span>أكثر من 100 درس مع اختبارات وتمارين</span></li><li><b lang="en" dir="ltr">Practise</b><span>أمثلة محلولة ودراسات حقلية</span></li><li><b lang="en" dir="ltr">Build</b><span>مشروعك الخاص</span></li><li><b lang="en" dir="ltr">Decide</b><span>المال والاقتصاد ومذكرة قرار في صفحة واحدة</span></li></ul><p class="note">تطبيق لنظام ويندوز، الإصدار العام 4.27 (نوفمبر 2026). مجاني للطلبة. دراسة حالة حقيقية على البيانات المفتوحة لحقل نورنه في النرويج.</p><p class="more"><a class="btn" href="https://redhaaggoun.github.io/rws-site" target="_blank" rel="noopener">زيارة موقع RWS</a></p></article>
+  <article class="venture"><p class="tag">لقاءات العقول، وجهاً لوجه، في المكتبات</p><h3 lang="en" dir="ltr">lovLYBrain</h3><blockquote lang="en" dir="ltr">“Where beautiful minds meet up.”</blockquote><p>يربط lovLYBrain بين أصحاب الفضول المعرفي في لقاءات قصيرة وجهاً لوجه داخل المكتبات. وُلدت الفكرة أثناء الدكتوراه، من الرغبة في رؤية تصوير آنيّ لدماغ المكتبة. يقدّم النموذج الأولي ملفات شخصية واهتمامات، ومطابقة، واختيار مكتبة في الجزائر العاصمة، وجلسات من 10 أو 20 دقيقة، ومكافأة اسمها الدينار الأبيض.</p><p class="more"><a class="btn" href="https://redhaaggoun.github.io/lovlybrain-site" target="_blank" rel="noopener">زيارة موقع lovLYBrain</a></p></article>
+ </div>
+ <h3>مشاريع أخرى</h3><ul class="cards four"><li><h4>Book Scanner، 2026</h4><p>نموذج أولي يحوّل فيديو لكتاب يُتصفَّح إلى ملف PDF نظيف بطبقة نصية، ويرشد المستخدم إلى ما ينبغي تصويره من جديد.</p></li><li><h4>ساعة الصلاة الخماسية، 2025</h4><p>نموذج أولي لواجهة ساعة بخمسة أضلاع، ضلع لكل صلاة من الصلوات الخمس. تعرض الوقت المتبقي للصلاة القادمة واتجاه القبلة، مع اختيار المدينة.</p></li><li><h4>AYA، 2025</h4><p>دورة من 40 ساعة في بايثون والذكاء الاصطناعي للأطفال والمراهقين في شمال إفريقيا.</p></li><li><h4>ZaytinA</h4><p>مشروع مؤسسة ناشئة في المشروبات، مع عرض تقديمي بالعربية أُعدّ لوزارة جزائرية.</p></li><li><h4>TREEZORS، 2018</h4><p>مشروع ريادة اجتماعية عُرض في IAE نيس ضمن فريق من ستة، لتعزيز مشاركة المواطنين في نيس. <a class="lnk" href="https://youtu.be/5KDe3en98Fs" target="_blank" rel="noopener">مشاهدة العرض</a></p></li></ul>
+</section>
+
+<section class="sec t2" id="ar-author"><div class="sec-h"><span class="trk" aria-hidden="true"></span><h2>الكاتب</h2></div>
+ <p class="intro">يكتب الرواية الأدبية بالعربية باسم رضا شوقي عڤون، وينشر مستقلاً، فيتولّى بنفسه الإخراج الداخلي والأغلفة وبيانات النشر.</p>
+ <article class="book"><div class="titles"><p class="tag">رواية</p><h3><span lang="ar" dir="rtl">الذاكرة الكوانطية</span><span lang="fr" dir="ltr">La Mémoire Kantique</span><span lang="en" dir="ltr">The Kantic Memory</span></h3><p class="span" dir="ltr"><b>1958</b><i></i><b>2058</b></p></div>
+  <div><p>رواية أدبية في سبعة أبواب و58 فصلاً، تمتدّ من 1958 إلى 2058 بين الجزائر ومرسيليا. كُتبت بالعربية، وأُعدّت لها طبعات فرنسية وإنجليزية وألمانية وإيطالية وإسبانية وتركية ونرويجية. وصدرت الطبعة العربية كذلك في ثلاثية.</p><ul class="facts"><li><h4>نهائيات PriFEL 2026</h4><p>الجائزة الفرنكوفونية للتميّز الأدبي، فئة الرواية التاريخية، النشر الذاتي. حفل في رين يوم 30 أكتوبر 2026.</p></li><li><h4>لقاء مع القرّاء</h4><p>ضيف الطبعة الثامنة والخمسين من «منتدى الكتاب»، المكتبة العمومية عبد القادر دلاوي، بوسعادة، يوم 26 ديسمبر 2026.</p></li></ul><p class="more"><a class="btn" href="https://www.amazon.com/dp/B0H8KD1CNM" target="_blank" rel="noopener">الرواية على أمازون</a></p></div></article>
+ <article class="series"><p class="tag">سلسلة قيد الإعداد</p><h3>من الخصام إلى الوئام</h3><p>أربعة أجزاء ودليل جيب في إصلاح ذات البين، موجَّهة للمصلحين المبتدئين. تقوم على منهج المؤلف «صُلح» SULH: Safety and Scoping، Understand، Link interests، Hold and Honour. كُتبت مسودتها الأولى سنة 2017. الطبعات العربية والفرنسية والإنجليزية قيد الإعداد.</p></article>
+ <h3>كتابات أخرى</h3><ul class="cards"><li><h4>#Hack_El_BAC، 2023</h4><p>منهجية النجاح في البكالوريا، أُعدّت مع فريق.</p></li><li><h4>من الواحد إلى الأربعين</h4><p>كتاب إلكتروني منشور على أمازون.</p></li><li><h4>قرارٌ في يدي</h4><p>كتاب قصير مصوَّر للفتيان من 12 إلى 15 سنة، لقول «لا» للمخدرات. قيد الإنجاز.</p></li></ul>
+</section>
+
+<section class="sec" id="ar-path"><div class="sec-h"><h2>المسار</h2></div>
+ <p class="intro">يُقرأ مثل تسجيل بئر: اليوم عند السطح، والسنوات الماضية في الأعماق. العمق يُحسب بالسنوات قبل 2026.</p>
+ <p class="legend"><span class="t0"><i></i>المهندس</span><span class="t1"><i></i>المؤسِّس</span><span class="t2"><i></i>الكاتب</span></p>
+ <ol class="log"><li class="loghdr" aria-hidden="true"><span class="yr">&nbsp;</span><span class="dp">العمق</span><span class="cur"></span><p></p></li><li class="t1"><span class="yr">2026</span><span class="dp">00</span><span class="cur" aria-hidden="true"><i></i></span><p><b>المؤسِّس</b> صدور RWS ReservoirWellSurface. تأسيس lovLYBrain.</p></li><li class="t2"><span class="yr">2026</span><span class="dp">00</span><span class="cur" aria-hidden="true"><i></i></span><p><b>الكاتب</b> «الذاكرة الكوانطية» في نهائيات PriFEL 2026.</p></li><li class="t0"><span class="yr">2024</span><span class="dp">02</span><span class="cur" aria-hidden="true"><i></i></span><p><b>المهندس</b> مستشار ومحاضر لدى EPPM. دراسة البيانات والذكاء الاصطناعي في La Plateforme_ بمرسيليا.</p></li><li class="t0"><span class="yr">2020</span><span class="dp">06</span><span class="cur" aria-hidden="true"><i></i></span><p><b>المهندس</b> دكتوراه في إدارة الأعمال، IAE نيس.</p></li><li class="t0"><span class="yr">2019</span><span class="dp">07</span><span class="cur" aria-hidden="true"><i></i></span><p><b>المهندس</b> أولى الدروس أستاذاً زائراً في مدارس الأعمال الفرنسية.</p></li><li class="t1"><span class="yr">2018</span><span class="dp">08</span><span class="cur" aria-hidden="true"><i></i></span><p><b>المؤسِّس</b> عرض مشروع TREEZORS في IAE نيس.</p></li><li class="t2"><span class="yr">2017</span><span class="dp">09</span><span class="cur" aria-hidden="true"><i></i></span><p><b>الكاتب</b> المسودة الأولى لدليل إصلاح ذات البين.</p></li><li class="t0"><span class="yr">2015</span><span class="dp">11</span><span class="cur" aria-hidden="true"><i></i></span><p><b>المهندس</b> مغادرة قطر للبترول بعد ست سنوات في دخان. دراسات عليا في جامعة ليستر.</p></li><li class="t0"><span class="yr">2009</span><span class="dp">17</span><span class="cur" aria-hidden="true"><i></i></span><p><b>المهندس</b> الالتحاق بقطر للبترول.</p></li><li class="t0"><span class="yr">2007</span><span class="dp">19</span><span class="cur" aria-hidden="true"><i></i></span><p><b>المهندس</b> TGT في مسقط، ثم Roxar في ستافنغر والمنامة.</p></li><li class="t0"><span class="yr">2004</span><span class="dp">22</span><span class="cur" aria-hidden="true"><i></i></span><p><b>المهندس</b> منتدى الشباب بالمؤتمر العالمي للبترول، بكين.</p></li><li class="t0"><span class="yr">2003</span><span class="dp">23</span><span class="cur" aria-hidden="true"><i></i></span><p><b>المهندس</b> ماجستير، جامعة أوكلاهوما. مهندس مكامن في حاسي الرمل.</p></li><li class="t0"><span class="yr">1995</span><span class="dp">31</span><span class="cur" aria-hidden="true"><i></i></span><p><b>المهندس</b> الالتحاق بالمعهد الجزائري للبترول.</p></li></ol>
+ <h3>العمل المجتمعي</h3><ul class="cards"><li><h4>مركز عيسى بسكر، بوسعادة</h4><p>قاد جلسة الاستراتيجية يوم 17 نوفمبر 2026 لهذا المركز الثقافي للطفل، وحرّر مخططه 2027–2031 بالعربية والفرنسية.</p></li><li><h4>ورشات الكتابة الإبداعية</h4><p>مع تلاميذ بوسعادة: كتاب مصوَّر للأطفال، خريطة سياحية من 16 محطة، وعرض للورشة.</p></li><li><h4>#Hack_El_BAC، 2023</h4><p>مؤسِّس ومنظِّم ومتحدّث في يوم حول منهجية البكالوريا لتلاميذ الثانوي.</p></li><li><h4>أطروحتي في 180 ثانية، 2019</h4><p>عرض الأطروحة في ثلاث دقائق باسم IAE نيس.</p></li><li><h4>إنجاز قطر، 2014</h4><p>مدرّب متطوّع. الطلبة الذين رافقهم أسّسوا Heelz ونالوا جائزة الشركة الأكثر ابتكاراً.</p></li><li><h4>Algerians in Qatar، من 2011 إلى 2015</h4><p>عضو مؤسِّس وعضو مجلس الإدارة.</p></li></ul>
+ <p class="more"><a class="lnk" href="https://www.youtube.com/watch?v=y3gbgbneUiU" target="_blank" rel="noopener">مشاهدة العرض</a></p>
+</section>
+
+<section class="sec contact" id="ar-contact"><div class="sec-h"><h2>تواصل</h2></div>
+ <p class="intro">للاستشارة، أو التدريس، أو الشراكة حول RWS و lovLYBrain، أو الكتب.</p>
+ <ul class="con"><li><span>البريد الإلكتروني</span><a class="lnk" href="mailto:aggoun.r.c@gmail.com">aggoun.r.c@gmail.com</a></li><li><span>واتساب</span><a class="lnk" href="https://wa.me/33766884953" target="_blank" rel="noopener">+33 7 66 88 49 53</a></li><li><span>LinkedIn</span><a class="lnk" href="https://www.linkedin.com/in/dr-redha-chawki-aggoun-b6372a3" target="_blank" rel="noopener">dr-redha-chawki-aggoun</a></li><li><span>GitHub</span><a class="lnk" href="https://github.com/RedhaAGGOUN" target="_blank" rel="noopener">RedhaAGGOUN</a></li></ul>
+ <p class="langs">العربية (اللغة الأم) · الفرنسية (بطلاقة) · الإنجليزية (بطلاقة)</p>
+</section>
+</main>
+<footer><p>د. رضا شوقي عڤون · مقيم في مرسيليا بفرنسا، وبوسعادة بالجزائر.</p></footer>
+</div><script>
+(function(){
+  var root=document.documentElement, ok=['en','fr','ar'];
+  function fromHash(){var m=/^#(en|fr|ar)(?:-|$)/.exec(location.hash||'');return m?m[1]:null}
+  function saved(){try{return localStorage.getItem('rca-lang')}catch(e){return null}}
+  function guess(){var n=(navigator.language||'en').slice(0,2).toLowerCase();return ok.indexOf(n)>-1?n:'en'}
+  function set(l,keep){
+    root.setAttribute('data-l',l);root.lang=l;
+    try{localStorage.setItem('rca-lang',l)}catch(e){}
+    var b=document.querySelectorAll('.sw button');
+    for(var i=0;i<b.length;i++){b[i].setAttribute('aria-pressed',b[i].getAttribute('data-set')===l?'true':'false')}
+  }
+  set(fromHash()||saved()||guess());
+  window.addEventListener('hashchange',function(){var l=fromHash();if(l){set(l)}});
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('.sw button'):null;if(!t)return;
+    var l=t.getAttribute('data-set'),cur=/^#(?:en|fr|ar)-([a-z]+)$/.exec(location.hash||''),sec=cur?cur[1]:'top';
+    set(l);
+    var el=document.getElementById(l+'-'+sec);
+    if(sec==='top'){try{history.replaceState(null,'','#'+l)}catch(x){location.hash=l}window.scrollTo(0,0)}
+    else{location.hash=l+'-'+sec;if(el&&el.scrollIntoView)el.scrollIntoView()}
+  });
+})();
+</script>
 </body>
-
 </html>
