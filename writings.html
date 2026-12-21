@@ -36,6 +36,42 @@ ol.facts{margin:0;padding-inline-start:1.6rem}ol.facts li{margin-bottom:.9rem;pa
 ul.plain{margin:0 0 1rem;padding-inline-start:1.4rem}
 .fb{margin-top:1.4rem;font-size:.92rem;color:var(--muted)}
 footer{margin-top:4rem;padding-block:1.4rem 2.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+
+/* ===== Vivid layer: colour and motion (disabled by prefers-reduced-motion) ===== */
+:root{--c0:#12b886;--c1:#ff5d4a;--c2:#3b82f6;--c3:#8b5cf6;--c4:#ffb703;--grad:linear-gradient(100deg,var(--c0),var(--c2) 35%,var(--c3) 65%,var(--c1))}
+@media (prefers-color-scheme:dark){:root{--c0:#3ddba7;--c1:#ff8a78;--c2:#6aa6ff;--c3:#b49bff;--c4:#ffd25e}}
+html{background:var(--paper)}
+body{position:relative;background:transparent;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(70px);opacity:.34}
+body::before{width:46vmax;height:46vmax;top:-14vmax;inset-inline-start:-12vmax;background:radial-gradient(circle,var(--c2),transparent 65%),radial-gradient(circle at 70% 70%,var(--c3),transparent 60%);animation:drift1 22s ease-in-out infinite alternate}
+body::after{width:42vmax;height:42vmax;bottom:-16vmax;inset-inline-end:-10vmax;background:radial-gradient(circle,var(--c4),transparent 62%),radial-gradient(circle at 30% 30%,var(--c1),transparent 60%);animation:drift2 26s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(18vmax,14vmax) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-16vmax,-12vmax) scale(1.2)}}
+@keyframes flow{to{background-position:200% 50%}}
+.progress{position:fixed;inset:0 0 auto 0;height:4px;z-index:50;background:var(--grad);background-size:200% 100%;transform-origin:0 50%;transform:scaleX(0);animation:flow 6s linear infinite}
+html[dir="rtl"] .progress,html[data-l="ar"] .progress{transform-origin:100% 50%}
+.vw{opacity:1}
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+.btn{background:var(--grad)!important;background-size:200% 100%!important;color:#fff!important;border-radius:999px;box-shadow:0 6px 18px color-mix(in srgb,var(--c3) 40%,transparent);transition:transform .25s,box-shadow .25s;animation:flow 7s linear infinite}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 26px color-mix(in srgb,var(--c1) 45%,transparent)}
+::selection{background:color-mix(in srgb,var(--c3) 35%,transparent)}
+
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 78%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header.intro h1{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:flow 9s linear infinite;font-size:clamp(2.4rem,6vw,3.6rem)}
+.toc{border:0;border-radius:1.1rem;overflow:hidden;box-shadow:0 12px 34px color-mix(in srgb,var(--c3) 20%,transparent)}
+.toc li{border-bottom:0;counter-increment:n}
+.toc{counter-reset:n}
+.toc a{position:relative;display:flex;gap:.8rem;align-items:center;transition:padding .25s,background .25s}
+.toc a::before{content:counter(n);flex:none;width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;font:600 .8rem var(--mono);color:#fff;background:var(--c2)}
+.toc li:nth-child(5n+1) a::before{background:var(--c0)}.toc li:nth-child(5n+2) a::before{background:var(--c1)}.toc li:nth-child(5n+3) a::before{background:var(--c2)}.toc li:nth-child(5n+4) a::before{background:var(--c3)}.toc li:nth-child(5n+5) a::before{background:#e8a200}
+.toc a:hover{padding-inline-start:1.5rem;background:color-mix(in srgb,var(--c3) 10%,var(--card))}
+article{border-top:0;position:relative;background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:1.3rem;padding:2.2rem clamp(1.2rem,4vw,2.4rem) 1.6rem;box-shadow:0 14px 40px color-mix(in srgb,var(--a,var(--c2)) 16%,transparent)}
+article::before{content:"";position:absolute;inset-inline:0;top:0;height:6px;border-radius:1.3rem 1.3rem 0 0;background:linear-gradient(90deg,var(--a,var(--c2)),var(--b,var(--c3)));background-size:200% 100%;animation:flow 6s linear infinite}
+article:nth-of-type(5n+1){--a:var(--c0);--b:var(--c2)}article:nth-of-type(5n+2){--a:var(--c1);--b:var(--c4)}article:nth-of-type(5n+3){--a:var(--c2);--b:var(--c3)}article:nth-of-type(5n+4){--a:var(--c3);--b:var(--c1)}article:nth-of-type(5n+5){--a:var(--c4);--b:var(--c0)}
+article h2{color:var(--a)}
+article h3{color:var(--b)}
+.meta{display:inline-block;background:color-mix(in srgb,var(--a,var(--c2)) 14%,transparent);color:var(--ink);padding:.15rem .8rem;border-radius:99px}
 </style>
 </head>
 <body>
@@ -339,5 +375,16 @@ footer{margin-top:4rem;padding-block:1.4rem 2.5rem;border-top:1px solid var(--li
 
 <footer><p>د. رضا شوقي عڤون · نُشرت هذه النصوص أولاً على <a href="https://www.facebook.com/Redha.C.Aggoun" target="_blank" rel="noopener">فيسبوك</a> · <a href="index.html#ar">العودة إلى الصفحة الرئيسية</a></p></footer>
 </div>
+<script>
+(function(){document.documentElement.classList.add('js');
+var bar=document.createElement('div');bar.className='progress';document.body.prepend(bar);
+function p(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(m>0?Math.min(1,h.scrollTop/m):0)+')'}
+addEventListener('scroll',p,{passive:true});p();
+var sel='.toc,article';var els=[].slice.call(document.querySelectorAll(sel));els.forEach(function(e){e.classList.add('rv')});
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var e=x.target;var sib=e.parentNode?[].indexOf.call(e.parentNode.children,e):0;e.style.transitionDelay=Math.min(sib,6)*70+'ms';e.classList.add('in');io.unobserve(e);(function(n){setTimeout(function(){n.classList.remove('rv','in');n.style.transitionDelay=''},1400)})(e)}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});
+setTimeout(function(){els.forEach(function(e){if(!e.classList.contains('in')){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('in')}})},1500);
+})();</script>
 </body>
 </html>
