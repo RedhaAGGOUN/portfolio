@@ -72,9 +72,35 @@ article:nth-of-type(5n+1){--a:var(--c0);--b:var(--c2)}article:nth-of-type(5n+2){
 article h2{color:var(--a)}
 article h3{color:var(--b)}
 .meta{display:inline-block;background:color-mix(in srgb,var(--a,var(--c2)) 14%,transparent);color:var(--ink);padding:.15rem .8rem;border-radius:99px}
+
+/* ===== Livelier motion ===== */
+body::before{animation-duration:12s}body::after{animation-duration:14s}
+body::before,body::after{opacity:.45}
+h1,header.intro h1{animation-duration:4s}
+.progress,.btn,.sec-h .trk,.span i,.sw button[aria-pressed="true"],article::before{animation-duration:3s}
+.shape{position:fixed;z-index:-1;pointer-events:none;opacity:.4;will-change:transform}
+.shape.s1{top:18vh;inset-inline-end:6vw;width:70px;height:70px;border-radius:50%;background:var(--c4);animation:bob 5s ease-in-out infinite}
+.shape.s2{top:62vh;inset-inline-start:4vw;width:56px;height:56px;border-radius:14px;background:var(--c0);animation:spin2 12s linear infinite}
+.shape.s3{top:48vh;inset-inline-end:1.5vw;width:0;height:0;border-inline:28px solid transparent;border-bottom:48px solid var(--c1);animation:bob 7s ease-in-out -2s infinite}
+.shape.s4{top:80vh;inset-inline-end:14vw;width:44px;height:44px;border-radius:50%;border:8px solid var(--c3);animation:spin2 9s linear infinite reverse}
+@keyframes bob{50%{transform:translateY(-40px) rotate(12deg)}}
+@keyframes spin2{to{transform:rotate(360deg) translateX(14px)}}
+.door:hover{transform:translateY(-12px) rotate(-1deg) scale(1.02)}
+.cards li:hover{transform:translateY(-10px) scale(1.04) rotate(.4deg)}
+.figs div:hover{transform:translateY(-8px) scale(1.06)}
+.portrait{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.portrait:hover{animation-play-state:paused;transform:rotate(-2deg) scale(1.03);transition:transform .4s}
+.door .trk{animation-duration:1.4s}
+html.js .rv{transform:translateY(40px) scale(.96);transition-duration:.9s}
+.cur i{animation-duration:1.4s}
+.btn:active{transform:scale(.94)}
+.toc a:hover{padding-inline-start:2rem}
 </style>
 </head>
 <body>
+<div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div><div class="shape s4"></div>
+
 <div class="wrap">
 <div class="top"><a class="brand" href="index.html#ar">د. رضا شوقي عڤون</a><a href="index.html#ar-author">الكاتب</a><a href="index.html#ar-writings">كتابات</a><a href="index.html#ar-contact">تواصل</a><a href="index.html#en" lang="en" dir="ltr">EN</a><a href="index.html#fr" lang="fr" dir="ltr">FR</a></div>
 
