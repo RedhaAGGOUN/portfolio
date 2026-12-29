@@ -274,3 +274,30 @@ nav a.cvlink,nav a.cvlink:hover{background:#c62828;color:#fff;font-weight:700;pa
 .top nav a[aria-current="page"]{outline:2px solid var(--ink);outline-offset:-2px}
 main>.sec:first-child{padding-block-start:clamp(2rem,5vw,3.5rem)}
 .vid{margin-top:.8rem}.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:3px solid var(--ink);background:#000}
+
+/* Home: "me, as a book" (an open spread, paper in both themes) */
+.me-book{margin-block:2.5rem 3rem;perspective:1600px}
+.spread{position:relative;display:grid;grid-template-columns:1fr 1fr;color:#1d1a17;background:#fbf6e9;border:3px solid #15131a;border-radius:10px;box-shadow:10px 10px 0 #15131a;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.32rem;line-height:1.5}
+.spread::after{content:"";position:absolute;inset-block:0;left:calc(50% - 34px);width:68px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(60,40,10,.20) 48%,rgba(60,40,10,.30) 50%,rgba(255,255,255,.55) 53%,transparent)}
+.spread .pg{padding:clamp(1.3rem,3.5vw,2.8rem);min-width:0}
+.spread .two{display:flex;flex-direction:column;justify-content:center;gap:1.1rem}
+.spread .kick{display:block;background:none;padding:0;margin:0;letter-spacing:normal;text-transform:none;font:italic 500 1.25rem/1.4 "Cormorant Garamond",Georgia,serif;color:#1c7a4e}
+.spread h2{font:italic 700 clamp(2.1rem,4.6vw,3.3rem)/1.05 "Cormorant Garamond",Georgia,serif;margin:.3rem 0 .6rem}
+.spread h2 span{display:block;color:#b3261e}
+.spread .st{font-style:italic;color:#6a5f52}
+.spread .orn{text-align:center;color:#b3261e;font-size:1.8rem;margin:.6rem 0}
+.spread .open::first-letter{float:left;font:700 4.1rem/.82 "Cormorant Garamond",Georgia,serif;color:#1c7a4e;padding:.28rem .5rem 0 0}
+.spread .q{font:italic 700 clamp(1.7rem,3vw,2.3rem)/1.25 "Cormorant Garamond",Georgia,serif;color:#b3261e;text-align:center;border-block:1px solid #cbbfa6;padding-block:.9rem}
+.spread .end{font-style:italic;text-align:center;color:#1c7a4e;font-weight:700}
+.spread .ribbon{position:absolute;top:-3px;inset-inline-end:2rem;width:24px;height:72px;background:#b3261e;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+[lang="ar"] .spread{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.3rem;line-height:2}
+[lang="ar"] .spread p{font-family:"Amiri","Noto Naskh Arabic",serif}
+[lang="ar"] .spread .kick{font:400 1.2rem/1.8 "Amiri",serif}
+[lang="ar"] .spread .kick,[lang="ar"] .spread .st,[lang="ar"] .spread .end{font-style:normal}
+[lang="ar"] .spread h2{font:700 clamp(2.5rem,5.4vw,4rem)/1.5 "Aref Ruqaa","Amiri",serif}
+[lang="ar"] .spread h2 span{display:inline}
+[lang="ar"] .spread .open::first-letter{float:none;font:inherit;color:inherit;padding:0}
+[lang="ar"] .spread .q{font:700 clamp(1.8rem,3.4vw,2.5rem)/1.7 "Aref Ruqaa","Amiri",serif}
+.spread .one{animation:pageIn 1.1s ease both}.spread .two{animation:pageIn 1.1s .45s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}}
+@media (max-width:760px){.spread{grid-template-columns:1fr}.spread::after{display:none}.spread .pg.two{border-top:2px dashed #cbbfa6}}
