@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo timeline · Redha Chawki Aggoun</title>
+<style>
+:root{--paper:#fbf6ea;--ink:#111318;--red:#e0373a;--green:#0f7a3d;--mint:#5fd08a}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:8rem}
+body{background:var(--paper) radial-gradient(#ddd5c2 1px,transparent 1px) 0 0/22px 22px;color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--ink);padding:.7rem 4vw}
+.row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+a{color:inherit}button{font:inherit;cursor:pointer;background:#fff;color:var(--ink);border:2px solid var(--ink);padding:.15rem .8rem;font-weight:700}
+button[aria-pressed=true]{background:var(--ink);color:var(--mint)}
+nav{display:flex;gap:.5rem;overflow-x:auto;margin-top:.6rem}nav a{white-space:nowrap;text-decoration:none;font-weight:800;border:2px solid var(--ink);padding:.1rem .7rem}
+nav a.on{background:var(--red);color:#fff}
+#bar{position:absolute;left:0;bottom:-3px;height:5px;background:var(--mint);width:0}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1;margin:2.5rem 4vw .5rem;font-weight:900}
+h1::after{content:"";display:block;width:7rem;height:.7rem;background:var(--red);box-shadow:.7rem .7rem 0 var(--mint);margin-top:.8rem}
+section{max-width:70rem;margin:auto;padding:3rem 4vw;position:relative}
+h2{display:inline-block;background:var(--ink);color:#fff;padding:.3rem 1rem;position:relative;z-index:2}h2 b{color:var(--mint);margin-inline-end:.7rem}
+.line{position:relative;margin-top:2rem}
+.line::before{content:"";position:absolute;inset-block:0;left:calc(50% - 3px);width:6px;background:linear-gradient(var(--red) 50%,var(--green) 0) 0 0/6px 80px}
+figure{width:44%;position:relative;margin-block:-2rem 0;padding:.6rem .6rem .2rem;background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);transform:rotate(-1.6deg) translateY(40px);opacity:0;transition:.6s}
+figure:first-child{margin-top:0}
+figure:nth-child(even){margin-inline-start:56%;box-shadow:8px 8px 0 var(--mint);transform:rotate(1.6deg) translateY(40px)}
+figure.in{opacity:1;transform:rotate(-1.6deg)}figure.in:nth-child(even){transform:rotate(1.6deg)}
+figure.in:hover,figure:focus-visible{transform:rotate(0) scale(1.03);z-index:3}
+figure{cursor:zoom-in}figure img{display:block;width:100%;height:auto;max-height:34rem;object-fit:cover}
+figcaption{font-weight:700;padding:.5rem 0;text-align:center}
+dialog{border:0;padding:0;background:#000d;color:#fff;width:100vw;height:100vh;max-width:none;max-height:none}
+dialog[open]{display:grid;grid-template-rows:1fr auto;place-items:center;gap:.5rem;padding:1rem}
+dialog img{max-width:100%;max-height:80vh;border:4px solid #fff}
+@media(max-width:700px){.line::before{left:0}figure,figure:nth-child(even){width:calc(100% - 1.6rem);margin:0 0 2rem 1.4rem}}
+@media(prefers-reduced-motion:reduce){figure{transition:none}html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="row"><a href="index.html" id="back"></a><span><button data-l="0">EN</button><button data-l="1">FR</button><button data-l="2">ع</button> <button id="play"></button></span></div><nav></nav><i id="bar"></i></header>
+<h1></h1><main></main>
+<dialog><img alt=""><div><button id="prev">‹</button> <span id="cap"></span> <button id="next">›</button> <button id="x">✕</button></div></dialog>
+<script>
+var D=[{"y": "2007 – 2018", "t": ["The Gulf and the road", "Le Golfe et la route", "الخليج والأسفار"], "p": [{"src": "photos/p37.jpg", "c": ["A Roxar recruitment advert, in Norwegian", "Une annonce de recrutement Roxar, en norvégien", "إعلان توظيف لشركة Roxar بالنرويجية"], "w": 1061, "h": 1400}, {"src": "photos/p32.jpg", "c": ["On the train from Casablanca to Marrakech", "Dans le train de Casablanca à Marrakech", "في القطار من الدار البيضاء إلى مراكش"], "w": 720, "h": 540}, {"src": "photos/p31.jpg", "c": ["An evening of horsemen", "Une soirée de fantasia", "أمسية فروسية"], "w": 720, "h": 540}, {"src": "photos/p45.jpg", "c": ["At the Trevi Fountain, Rome", "À la fontaine de Trevi, Rome", "عند نافورة تريفي، روما"], "w": 604, "h": 453}, {"src": "photos/p46.jpg", "c": ["Among the ruins of Palmyra", "Dans les ruines de Palmyre", "بين آثار تدمر"], "w": 604, "h": 453}, {"src": "photos/p47.jpg", "c": ["Petra", "Pétra", "البتراء"], "w": 604, "h": 453}, {"src": "photos/p43.jpg", "c": ["Medina", "Médine", "المدينة المنورة"], "w": 604, "h": 453}, {"src": "photos/p41.jpg", "c": ["Dubai", "Dubaï", "دبي"], "w": 720, "h": 540}, {"src": "photos/p28.jpg", "c": ["With a vintage bus, Qatar", "Devant un autocar ancien, Qatar", "مع حافلة عتيقة، قطر"], "w": 900, "h": 768}, {"src": "photos/p30.jpg", "c": ["Cheering for Roger", "Supporter de Roger", "تشجيعًا لروجر"], "w": 600, "h": 640}, {"src": "photos/p27.jpg", "c": ["Portrait", "Portrait", "صورة شخصية"], "w": 854, "h": 768}, {"src": "photos/p26.jpg", "c": ["Above the hills", "Au-dessus des collines", "فوق التلال"], "w": 1400, "h": 1400}]}, {"y": "2019 – 2021", "t": ["Doctorate years", "Les années du doctorat", "سنوات الدكتوراه"], "p": [{"src": "photos/p01.jpg", "c": ["On a bridge over the Seine, Paris", "Sur un pont de la Seine, Paris", "على جسر فوق نهر السين، باريس"], "w": 486, "h": 960}, {"src": "photos/p04.jpg", "c": ["A pause", "Une pause", "استراحة"], "w": 1400, "h": 1400}, {"src": "photos/p05.jpg", "c": ["With the colours of Algeria", "Aux couleurs de l’Algérie", "بألوان الجزائر"], "w": 1400, "h": 1400}, {"src": "photos/p06.jpg", "c": ["In the sun", "Au soleil", "تحت الشمس"], "w": 960, "h": 960}, {"src": "photos/p09.jpg", "c": ["Waiting for the train", "En attendant le train", "في انتظار القطار"], "w": 960, "h": 960}, {"src": "photos/p07.jpg", "c": ["Evening light", "Lumière du soir", "ضوء المساء"], "w": 730, "h": 730}, {"src": "photos/p08.jpg", "c": ["In black and white", "En noir et blanc", "بالأبيض والأسود"], "w": 960, "h": 957}, {"src": "photos/p10.jpg", "c": ["In the countryside", "À la campagne", "في الريف"], "w": 960, "h": 960}, {"src": "photos/p12.jpg", "c": ["At the office", "Au bureau", "في المكتب"], "w": 960, "h": 960}]}, {"y": "2022 – 2023", "t": ["Bou Saâda and #Hack_El_BAC", "Bou Saâda et #Hack_El_BAC", "بوسعادة و#هاك_الباك"], "p": [{"src": "photos/p14.jpg", "c": ["A talk with students in Bou Saâda", "Une rencontre avec les élèves à Bou Saâda", "لقاء مع التلاميذ في بوسعادة"], "w": 1400, "h": 788}, {"src": "photos/p15.jpg", "c": ["Listening", "À l’écoute", "في إصغاء"], "w": 1400, "h": 1400}, {"src": "photos/p18.jpg", "c": ["Speaking at the BAC leap competition", "Prise de parole au concours du bac", "كلمة في مسابقة القفزة النوعية"], "w": 847, "h": 1280}, {"src": "photos/p17.jpg", "c": ["The #Hack_El_BAC trophy", "Le trophée #Hack_El_BAC", "درع #هاك_الباك"], "w": 1400, "h": 1050}]}, {"y": "2024 – 2026", "t": ["Today: cities and books", "Aujourd’hui : des villes et des livres", "اليوم: مدن وكتب"], "p": [{"src": "photos/p13.jpg", "c": ["Porte d’Aix, Marseille", "La porte d’Aix, Marseille", "باب إيكس، مرسيليا"], "w": 1399, "h": 1400}, {"src": "photos/p25.jpg", "c": ["Outside the central station, Strasbourg", "Devant la gare centrale, Strasbourg", "أمام المحطة المركزية، ستراسبورغ"], "w": 1284, "h": 1400}, {"src": "photos/p22.jpg", "c": ["Before the calligraphy", "Devant la calligraphie", "أمام لوحة الخط العربي"], "w": 1399, "h": 1399}, {"src": "photos/p23.jpg", "c": ["The green door", "La porte verte", "الباب الأخضر"], "w": 1399, "h": 1400}, {"src": "photos/p24.jpg", "c": ["Summer", "L’été", "صيف"], "w": 1400, "h": 1400}, {"src": "photos/p38.jpg", "c": ["Light and letters", "Lumière et lettres", "نور وحروف"], "w": 959, "h": 959}, {"src": "photos/p34.jpg", "c": ["Facing the red rocks", "Face aux roches rouges", "أمام الصخور الحمراء"], "w": 1364, "h": 1400}, {"src": "photos/p49.jpg", "c": ["At a book event", "Lors d’une rencontre littéraire", "في لقاء أدبي"], "w": 1054, "h": 1400}, {"src": "photos/p50.jpg", "c": ["Signing La Mémoire Kantique", "Dédicace de La Mémoire Kantique", "توقيع «الذاكرة الكوانطية»"], "w": 1054, "h": 1400}]}],U={back:['← Portfolio','← Portfolio','→ الموقع'],h:['A life in photos','Une vie en photos','محطات بالصور'],play:['▶ Slideshow','▶ Diaporama','▶ عرض متتابع'],stop:['❚❚ Pause','❚❚ Pause','❚❚ إيقاف']};
+var L=0,cur=0,timer=null,all=[],$=function(s){return document.querySelector(s)},dlg=$('dialog');
+try{L=+localStorage.getItem('gl')||0}catch(e){}
+var q=new URLSearchParams(location.search).get('l');if(q!==null&&q>=0&&q<3)L=+q;
+function E(t,p,x){var e=document.createElement(t);if(x!=null)e.textContent=x;p.appendChild(e);return e}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.08});
+function draw(){var m=$('main'),n=$('nav');m.innerHTML=n.innerHTML='';all=[];
+document.documentElement.lang=['en','fr','ar'][L];document.documentElement.dir=L==2?'rtl':'ltr';
+$('#back').textContent=U.back[L];$('h1').textContent=U.h[L];$('#play').textContent=(timer?U.stop:U.play)[L];
+document.querySelectorAll('[data-l]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l==L)});
+D.forEach(function(c,k){var a=E('a',n,c.y);a.href='#c'+k;var s=E('section',m);s.id='c'+k;var h=E('h2',s);E('b',h,c.y).dir='ltr';E('span',h,c.t[L]);var l=E('div',s);l.className='line';
+c.p.forEach(function(p){var i=all.push(p)-1,f=E('figure',l);f.tabIndex=0;var g=E('img',f);g.src=p.src;g.alt=p.c[L];g.loading='lazy';g.width=p.w;g.height=p.h;E('figcaption',f,p.c[L]);f.onclick=function(){show(i)};f.onkeydown=function(e){if(e.key=='Enter')show(i)};io.observe(f)})});spy()}
+function show(i){cur=(i+all.length)%all.length;var p=all[cur];$('dialog img').src=p.src;$('dialog img').alt=p.c[L];$('#cap').textContent=p.c[L]+' · '+(cur+1)+'/'+all.length;if(!dlg.open)dlg.showModal()}
+function stop(){clearInterval(timer);timer=null;$('#play').textContent=U.play[L]}
+$('#play').onclick=function(){show(0);timer=setInterval(function(){show(cur+1)},3500);this.textContent=U.stop[L]};
+$('#prev').onclick=function(){show(cur-1)};$('#next').onclick=function(){show(cur+1)};$('#x').onclick=function(){dlg.close()};dlg.onclose=stop;
+dlg.onkeydown=function(e){if(e.key=='ArrowRight')show(cur+(L==2?-1:1));if(e.key=='ArrowLeft')show(cur+(L==2?1:-1))};
+var x0;dlg.ontouchstart=function(e){x0=e.touches[0].clientX};dlg.ontouchend=function(e){var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(cur+((d<0)!=(L==2)?1:-1))};
+document.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){L=+b.dataset.l;try{localStorage.setItem('gl',L)}catch(e){}draw()}});
+function spy(){var h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+'%';var on=0;document.querySelectorAll('section').forEach(function(s,k){if(s.getBoundingClientRect().top<h.clientHeight/2)on=k});document.querySelectorAll('nav a').forEach(function(a,k){a.classList.toggle('on',k==on)})}
+addEventListener('scroll',spy,{passive:true});draw();
+</script></body></html>
