@@ -301,3 +301,10 @@ main>.sec:first-child{padding-block-start:clamp(2rem,5vw,3.5rem)}
 .spread .one{animation:pageIn 1.1s ease both}.spread .two{animation:pageIn 1.1s .45s ease both}
 @keyframes pageIn{from{opacity:0;transform:translateY(14px)}}
 @media (max-width:760px){.spread{grid-template-columns:1fr}.spread::after{display:none}.spread .pg.two{border-top:2px dashed #cbbfa6}}
+
+/* Home: floating portrait (see follow.js) */
+.portrait.main .orb{position:relative;width:100%;height:100%}
+.portrait.main .orb.float{position:fixed;z-index:6;transform-origin:50% 50%}
+.portrait.main .orb.dock{animation:orbIn .35s ease both!important}
+@keyframes orbIn{from{opacity:0}}
+.L .portrait.main{z-index:auto}
