@@ -265,6 +265,7 @@ nav a.cvlink,nav a.cvlink:hover{background:#c62828;color:#fff;font-weight:700;pa
 .route span{display:grid;place-items:center;width:4.2rem;height:4.2rem;border-radius:50%;background:var(--card);color:var(--ink);border:3px solid #1c7a4e;outline:1.5px dashed #1c7a4e;outline-offset:-8px;box-shadow:3px 3px 0 var(--ink);font-weight:800;font-size:.74rem;text-align:center;transform:rotate(-8deg)}
 .route li:nth-child(even) span{border-color:#c62828;outline-color:#c62828;transform:rotate(7deg)}
 .route li:first-child span,.route li:last-child span{background:#1c7a4e;color:#fff;border-color:var(--ink);outline-color:#fff}
+@media (min-width:600px){.route{flex-wrap:nowrap}.route li{flex:0 1 4.9rem;min-width:0}.route li:last-child{margin-inline-end:0;flex-basis:4.2rem}.route span{width:100%;max-width:4.2rem;height:auto;aspect-ratio:1;font-size:clamp(.6rem,1.15vw,.74rem)}.route li:not(:last-child)::after{inset-inline-start:calc(100% - .35rem);width:.8rem}}
 </style>
 </head>
 <body>
