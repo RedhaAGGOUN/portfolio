@@ -4,8 +4,8 @@
     var orb=document.createElement('div');orb.className='orb';
     while(fig.firstChild)orb.appendChild(fig.firstChild);
     fig.appendChild(orb);
-    var block=fig.closest('.L');
-    return {fig:fig,orb:orb,block:block,below:block.querySelectorAll('main>section:not(.hero)')};
+    var block=fig.closest('.L'),own=fig.closest('section'),all=[].slice.call(block.querySelectorAll('main>section'));
+    return {fig:fig,orb:orb,block:block,below:all.slice(all.indexOf(own)+1)};
   });
   function reset(it){it.orb.removeAttribute('style');it.orb.classList.remove('float','dock')}
   function place(it){
@@ -17,7 +17,7 @@
     var main=it.block.querySelector('main'),m=main.getBoundingClientRect(),
         pad=parseFloat(getComputedStyle(main).paddingLeft)||0,gutter=m.left+pad;
     if(wide){S=Math.max(120,Math.min(240,gutter-60));rail=Math.max(0,S+44-gutter)}
-    for(i=0;i<it.below.length;i++)it.below[i].style.marginInlineStart=rail?rail+'px':'';
+    for(i=0;i<it.below.length;i++)if(!it.below[i].classList.contains('intro'))it.below[i].style.marginInlineStart=rail?rail+'px':'';
     var cx,cy,s;
     if(wide){
       if(y<=0){reset(it);return}
