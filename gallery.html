@@ -19,7 +19,7 @@ h2{display:inline-block;background:var(--ink);color:#fff;padding:.3rem 1rem;posi
 .line{position:relative;margin-top:2rem}
 .line::before{content:"";position:absolute;inset-block:0;left:calc(50% - 3px);width:6px;background:linear-gradient(var(--red) 50%,var(--green) 0) 0 0/6px 80px}
 figure{width:44%;position:relative;margin-block:-2rem 0;padding:.6rem .6rem .2rem;background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);transform:rotate(-1.6deg) translateY(40px);opacity:0;transition:.6s}
-figure:first-child{margin-top:0}
+figure:first-child{margin-top:0}@media(min-width:701px){figure:nth-child(n+2){margin-top:-11rem}}
 figure:nth-child(even){margin-inline-start:56%;box-shadow:8px 8px 0 var(--mint);transform:rotate(1.6deg) translateY(40px)}
 figure.in{opacity:1;transform:rotate(-1.6deg)}figure.in:nth-child(even){transform:rotate(1.6deg)}
 figure.in:hover,figure:focus-visible{transform:rotate(0) scale(1.03);z-index:3}
