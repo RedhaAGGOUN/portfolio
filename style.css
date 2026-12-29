@@ -273,3 +273,4 @@ nav a.cvlink,nav a.cvlink:hover{background:#c62828;color:#fff;font-weight:700;pa
 
 .top nav a[aria-current="page"]{outline:2px solid var(--ink);outline-offset:-2px}
 main>.sec:first-child{padding-block-start:clamp(2rem,5vw,3.5rem)}
+.vid{margin-top:.8rem}.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:3px solid var(--ink);background:#000}
