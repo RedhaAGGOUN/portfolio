@@ -343,3 +343,6 @@ main>.sec:first-child{padding-block-start:clamp(2rem,5vw,3.5rem)}
 @media (max-width:760px){.first .plate .portrait.main{max-width:15rem}}
 .first .spread .ribbon{height:42px;inset-inline-end:1rem}
 .first .pg.story{padding-top:2.5rem}
+
+/* Phones: the 20+ badge sits bottom-left, clear of the face in every language. */
+@media (max-width:760px){.portrait.main .badge{top:auto;right:auto;bottom:-.8rem;left:-.8rem;width:5rem;height:5rem;font-size:1.3rem}}
